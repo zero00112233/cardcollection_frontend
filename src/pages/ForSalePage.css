@@ -1,0 +1,357 @@
+
+/* =========================================
+   Eladó paklik oldala
+   ========================================= */
+
+.for-sale-page {
+    width: 100%;
+    padding: 48px 24px 64px;
+
+    background-color: var(--color-paper);
+    color: var(--color-walnut);
+}
+
+.for-sale-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   Oldal fejléce
+   ========================================= */
+
+.for-sale-header {
+    max-width: 800px;
+    margin: 0 auto 36px;
+
+    text-align: center;
+}
+
+.for-sale-eyebrow {
+    margin: 0 0 12px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+}
+
+.for-sale-title {
+    margin: 0 0 20px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+/* Díszítő elválasztó */
+
+.for-sale-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    margin-bottom: 20px;
+
+    color: var(--color-gold);
+}
+
+.for-sale-ornament span:first-child,
+.for-sale-ornament span:last-child {
+    width: 48px;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+.for-sale-ornament span:nth-child(2) {
+    font-size: 18px;
+}
+
+/* Bevezető szöveg */
+
+.for-sale-description {
+    max-width: 640px;
+    margin: 0 auto;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   Találatok száma
+   ========================================= */
+
+.for-sale-toolbar {
+    display: flex;
+    align-items: center;
+
+    min-height: 48px;
+    margin-bottom: 24px;
+
+    border-top: 1px solid var(--color-gold);
+    border-bottom: 1px solid var(--color-gold);
+}
+
+.for-sale-count {
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+}
+
+.for-sale-count strong {
+    color: var(--color-olive);
+    font-weight: 600;
+}
+
+/* =========================================
+   Eladó paklik elrendezése
+   ========================================= */
+
+.for-sale-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 24px;
+}
+
+.for-sale-item {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    height: 100%;
+}
+
+.for-sale-item > .catalog-card {
+    flex: 1 1 auto;
+
+    width: 100%;
+    min-width: 0;
+    height: auto;
+
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* =========================================
+   Eladási ár
+   ========================================= */
+
+.for-sale-price-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 6px;
+
+    min-height: 90px;
+    padding: 16px 18px;
+
+    background-color: var(--color-parchment);
+
+    border: 1px solid var(--color-gold);
+    border-top: none;
+
+    border-radius: 0 0 4px 4px;
+}
+
+.for-sale-price-label {
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.for-sale-price {
+    margin: 0;
+
+    color: var(--color-olive);
+
+    font-family: var(--font-heading);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Betöltési, hiba- és üres állapot
+   ========================================= */
+
+.for-sale-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 700px;
+    min-height: 320px;
+
+    margin: 0 auto;
+    padding: 40px 20px;
+
+    border-top: 1px solid var(--color-gold);
+
+    text-align: center;
+}
+
+.for-sale-status-symbol {
+    margin-bottom: 16px;
+
+    color: var(--color-gold);
+
+    font-family: Georgia, serif;
+    font-size: 64px;
+    line-height: 1;
+}
+
+.for-sale-status .spinner-border {
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 16px;
+
+    color: var(--color-gold);
+    border-width: 3px;
+}
+
+.for-sale-status h2 {
+    margin: 0 0 16px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 600;
+}
+
+.for-sale-status p {
+    max-width: 460px;
+    margin: 0 0 24px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   Tablet
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .for-sale-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .for-sale-page {
+        padding: 28px 16px 40px;
+    }
+
+    .for-sale-header {
+        margin-bottom: 26px;
+    }
+
+    .for-sale-title {
+        font-size: 38px;
+    }
+
+    .for-sale-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .for-sale-description {
+        font-size: 13px;
+    }
+
+    .for-sale-toolbar {
+        margin-bottom: 16px;
+    }
+
+    .for-sale-grid {
+        gap: 12px;
+    }
+
+    .for-sale-price-box {
+        min-height: 85px;
+        padding: 12px 10px;
+    }
+
+    .for-sale-price-label {
+        font-size: 9px;
+        letter-spacing: 0.6px;
+    }
+
+    .for-sale-price {
+        font-size: 21px;
+    }
+
+    .for-sale-status {
+        min-height: 280px;
+        padding: 28px 8px;
+    }
+
+    .for-sale-status h2 {
+        font-size: 28px;
+    }
+
+    .for-sale-status p {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   Keskeny mobiltelefonok
+   ========================================= */
+
+@media (max-width: 359.98px) {
+
+    .for-sale-grid {
+        gap: 8px;
+    }
+
+    .for-sale-title {
+        font-size: 32px;
+    }
+
+    .for-sale-price {
+        font-size: 18px;
+    }
+}

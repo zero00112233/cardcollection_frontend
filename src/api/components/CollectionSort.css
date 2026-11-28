@@ -1,0 +1,147 @@
+
+/* =========================================
+   Találatok és rendezés eszköztár
+   ========================================= */
+
+.collection-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid var(--color-parchment);
+}
+
+/* Találatok száma */
+
+.collection-result-count {
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.collection-result-count strong {
+    font-weight: 600;
+}
+
+/* =========================================
+   Rendezés
+   ========================================= */
+
+.collection-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.collection-sort-label {
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+/* Legördülő lista */
+
+.collection-sort-select {
+    width: 220px;
+    min-width: 0;
+    min-height: 42px;
+
+    padding-left: 12px;
+
+    background-color: var(--color-paper);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.collection-sort-select:hover {
+    border-color: var(--color-brown);
+}
+
+.collection-sort-select:focus {
+    border-color: var(--color-olive);
+
+    box-shadow:
+        0 0 0 3px rgba(104, 112, 90, 0.15);
+}
+
+.collection-sort-select option {
+    background-color: var(--color-paper);
+    color: var(--color-walnut);
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .collection-toolbar {
+        gap: 10px;
+
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+    }
+
+    .collection-result-count {
+        font-size: 12px;
+    }
+
+    .collection-sort {
+        gap: 8px;
+    }
+
+    .collection-sort-label {
+        font-size: 12px;
+    }
+
+    .collection-sort-select {
+        width: 180px;
+        min-height: 44px;
+
+        font-size: 16px;
+    }
+}
+
+/* =========================================
+   Keskeny mobiltelefonok
+   ========================================= */
+
+@media (max-width: 479.98px) {
+
+    .collection-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .collection-sort {
+        width: 100%;
+    }
+
+    .collection-sort-select {
+        flex: 1;
+        width: 100%;
+    }
+}

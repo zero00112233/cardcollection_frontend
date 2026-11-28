@@ -1,0 +1,470 @@
+
+/* =========================================
+   Főoldal - Kiemelt paklik
+   ========================================= */
+
+.featured-cards {
+    width: 100%;
+    padding: 72px 24px;
+
+    background-color: var(--color-parchment);
+    border-bottom: 1px solid var(--color-gold);
+}
+
+.featured-cards-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   Szakasz fejléce
+   ========================================= */
+
+.featured-cards-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.featured-cards-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.featured-cards-title {
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Díszítő elválasztó */
+
+.featured-cards-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 20px 0;
+
+    color: var(--color-gold);
+}
+
+.featured-cards-ornament span:first-child,
+.featured-cards-ornament span:last-child {
+    display: block;
+    width: 48px;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+.featured-cards-ornament span:nth-child(2) {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.featured-cards-intro {
+    max-width: 650px;
+    margin: 0 auto;
+
+    color: var(--color-brown);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   Kiemelt paklik rácsa
+   ========================================= */
+
+.featured-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+/* =========================================
+   Egy kiemelt pakli
+   ========================================= */
+
+.featured-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    overflow: hidden;
+
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    color: var(--color-walnut);
+    text-decoration: none;
+
+    box-shadow: 0 4px 12px rgba(48, 37, 30, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.featured-card:hover {
+    transform: translateY(-6px);
+
+    color: var(--color-walnut);
+    border-color: var(--color-brown);
+
+    box-shadow: 0 12px 28px rgba(48, 37, 30, 0.15);
+}
+
+.featured-card:focus-visible {
+    outline: 3px solid var(--color-olive);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   Pakli borítóképe
+   ========================================= */
+
+.featured-card-image-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 20px;
+
+    overflow: hidden;
+
+    background-color: var(--color-paper);
+    border-bottom: 1px solid var(--color-gold);
+}
+
+.featured-card-image {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    background-color: var(--color-paper);
+
+    object-fit: contain;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+.featured-card-image[hidden] {
+    display: none;
+}
+
+.featured-card:hover .featured-card-image {
+    transform: scale(1.04);
+}
+
+/* Helykitöltő hiányzó kép esetén */
+
+.featured-card-placeholder {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-gold);
+
+    font-family: Georgia, serif;
+    font-size: 80px;
+    opacity: 0.5;
+}
+
+/* =========================================
+   Pakli adatai
+   ========================================= */
+
+.featured-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    min-width: 0;
+    padding: 24px;
+}
+
+/* Ország és évszám */
+
+.featured-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+    color: var(--color-brown);
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Pakli neve */
+
+.featured-card-name {
+    margin: 0 0 10px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+/* Gyártó */
+
+.featured-card-manufacturer {
+    margin: 0 0 8px;
+
+    color: var(--color-brown);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* Kártyatípus */
+
+.featured-card-type {
+    margin: 0 0 20px;
+
+    color: var(--color-brown);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   Részletek megtekintése
+   ========================================= */
+
+.featured-card-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: auto;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--color-parchment);
+
+    color: var(--color-olive);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.featured-card-link span:last-child {
+    flex-shrink: 0;
+    font-size: 22px;
+
+    transition: transform 0.2s ease;
+}
+
+.featured-card:hover .featured-card-link {
+    color: var(--color-brown);
+}
+
+.featured-card:hover .featured-card-link span:last-child {
+    transform: translateX(5px);
+}
+
+/* =========================================
+   Teljes gyűjtemény gomb
+   ========================================= */
+
+.featured-cards-footer {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 40px;
+}
+
+.featured-cards-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    min-height: 50px;
+    max-width: 100%;
+    padding: 12px 24px;
+
+    font-size: 14px;
+    white-space: normal;
+}
+
+.featured-cards-button span {
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+/* =========================================
+   Tablet nézet
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .featured-cards {
+        padding: 56px 24px;
+    }
+
+    .featured-cards-grid {
+        gap: 16px;
+    }
+
+    .featured-card-content {
+        padding: 18px;
+    }
+
+    .featured-card-name {
+        font-size: 26px;
+    }
+
+    .featured-card-image-wrapper {
+        padding: 14px;
+    }
+
+    .featured-card-link {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .featured-cards {
+        padding: 44px 20px;
+    }
+
+    .featured-cards-header {
+        margin-bottom: 28px;
+    }
+
+    .featured-cards-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .featured-cards-intro {
+        font-size: 14px;
+    }
+
+    .featured-cards-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    .featured-card-image-wrapper {
+        aspect-ratio: 4 / 5;
+        padding: 20px;
+    }
+
+    .featured-card-content {
+        padding: 22px;
+    }
+
+    .featured-card-name {
+        font-size: 30px;
+    }
+
+    .featured-card-link {
+        font-size: 14px;
+    }
+
+    .featured-cards-footer {
+        margin-top: 28px;
+    }
+
+    .featured-cards-button {
+        width: 100%;
+        max-width: 440px;
+        padding: 12px 16px;
+    }
+}
+
+/* Keskeny mobiltelefonok */
+
+@media (max-width: 359.98px) {
+
+    .featured-cards {
+        padding: 36px 14px;
+    }
+
+    .featured-card-content {
+        padding: 16px;
+    }
+
+    .featured-card-name {
+        font-size: 26px;
+    }
+
+    .featured-cards-button {
+        font-size: 13px;
+    }
+}
+
+/* Csökkentett animáció */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .featured-card,
+    .featured-card-image,
+    .featured-card-link span:last-child {
+        transition: none;
+    }
+
+    .featured-card:hover,
+    .featured-card:hover .featured-card-image,
+    .featured-card:hover .featured-card-link span:last-child {
+        transform: none;
+    }
+}
+/* Kiemelt paklik elrejtése mobilon */
+
+@media (max-width: 767.98px) {
+    .featured-cards {
+        display: none;
+    }
+}

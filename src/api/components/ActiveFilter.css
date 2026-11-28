@@ -1,0 +1,142 @@
+
+/* Aktív szűrők konténere */
+
+.active-filters {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--color-gold);
+}
+
+/* Fejléc */
+
+.active-filters-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.active-filters-title {
+    color: var(--color-brown);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Összes szűrő törlése */
+
+.active-filters-clear {
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: var(--color-brown);
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.active-filters-clear:hover {
+    color: var(--color-walnut);
+}
+
+/* Szűrőcímkék elrendezése */
+
+.active-filters-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Egyedi szűrőcímke */
+
+.active-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    max-width: 100%;
+    min-width: 0;
+    padding: 5px 8px 5px 14px;
+
+    background-color: var(--color-olive);
+    color: #fff;
+
+    border-radius: 24px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.active-filter-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.active-filter-text strong {
+    font-weight: 600;
+}
+
+/* Egyedi szűrő törlése */
+
+.active-filter-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.active-filter-remove:hover {
+    background-color: var(--color-walnut);
+}
+
+.active-filter-remove:focus-visible,
+.active-filters-clear:focus-visible {
+    outline: 2px solid var(--color-walnut);
+    outline-offset: 3px;
+}
+
+/* Mobilnézet */
+
+@media (max-width: 767.98px) {
+    .active-filters {
+        padding: 12px 0;
+        margin-bottom: 16px;
+    }
+
+    .active-filters-list {
+        gap: 8px;
+    }
+
+    .active-filter-chip {
+        font-size: 12px;
+        padding-left: 12px;
+    }
+
+    .active-filter-remove {
+        width: 36px;
+        height: 36px;
+    }
+
+    .active-filters-clear {
+        min-height: 44px;
+    }
+}

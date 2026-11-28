@@ -1,0 +1,204 @@
+
+/* =========================================
+   Kapcsolódó kártyapaklik
+   ========================================= */
+
+.related-cards {
+    margin-top: 48px;
+    padding-top: 36px;
+
+    border-top: 1px solid var(--color-gold);
+}
+
+/* =========================================
+   Szekció fejléce
+   ========================================= */
+
+.related-cards-header {
+    max-width: 760px;
+
+    margin: 0 auto 30px;
+
+    text-align: center;
+}
+
+.related-cards-eyebrow {
+    margin: 0 0 10px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+}
+
+.related-cards-title {
+    margin: 0 0 16px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Díszítő elválasztó */
+
+.related-cards-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    margin-bottom: 20px;
+
+    color: var(--color-gold);
+}
+
+.related-cards-ornament span:first-child,
+.related-cards-ornament span:last-child {
+    width: 48px;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+.related-cards-ornament span:nth-child(2) {
+    font-size: 18px;
+}
+
+/* Leírás */
+
+.related-cards-description {
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   Katalóguskártyák elrendezése
+   ========================================= */
+
+.related-cards-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+    gap: 24px;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+}
+
+.related-cards-grid .catalog-card {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+}
+
+/* =========================================
+   Gyűjtemény megtekintése gomb
+   ========================================= */
+
+.related-cards-footer {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 30px;
+}
+
+.related-cards-footer .btn {
+    max-width: 100%;
+
+    white-space: normal;
+    text-align: center;
+}
+
+/* =========================================
+   Tablet
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .related-cards-grid {
+        gap: 16px;
+    }
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .related-cards {
+        margin-top: 32px;
+        padding-top: 28px;
+    }
+
+    .related-cards-header {
+        margin-bottom: 24px;
+    }
+
+    .related-cards-title {
+        font-size: 32px;
+    }
+
+    .related-cards-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .related-cards-description {
+        font-size: 13px;
+    }
+
+    .related-cards-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .related-cards-footer {
+        margin-top: 24px;
+    }
+
+    .related-cards-footer .btn {
+        width: 100%;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   Keskeny mobiltelefonok
+   ========================================= */
+
+@media (max-width: 359.98px) {
+
+    .related-cards-title {
+        font-size: 28px;
+    }
+
+    .related-cards-grid {
+        gap: 10px;
+    }
+}
+/* Mobilon csak két kapcsolódó pakli jelenjen meg */
+
+@media (max-width: 767.98px) {
+    .related-cards-grid > .catalog-card:nth-child(n+3) {
+        display: none;
+    }
+}

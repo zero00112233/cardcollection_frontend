@@ -1,0 +1,181 @@
+
+/* =========================================
+   Gyűjtemény - Kereső
+   ========================================= */
+
+.collection-search {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Keresőmező kerete */
+
+.collection-search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 4px 14px;
+
+    background-color: var(--color-paper);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Aktív keresőmező */
+
+.collection-search-wrapper:focus-within {
+    border-color: var(--color-olive);
+
+    box-shadow:
+        0 0 0 3px rgba(104, 112, 90, 0.15);
+}
+
+/* Keresés ikon */
+
+.collection-search-icon {
+    flex-shrink: 0;
+
+    color: var(--color-brown);
+}
+
+/* =========================================
+   Szövegmező
+   ========================================= */
+
+.collection-search-input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+
+    padding: 8px 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--color-walnut);
+
+    font-family: var(--font-body);
+    font-size: 15px;
+}
+
+.collection-search-input::placeholder {
+    color: var(--color-brown);
+    opacity: 0.8;
+}
+
+/* Böngésző saját törlőgombjának elrejtése */
+
+.collection-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+/* =========================================
+   Keresés törlése
+   ========================================= */
+
+.collection-search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background-color: var(--color-parchment);
+
+    border: none;
+    border-radius: 50%;
+
+    color: var(--color-brown);
+
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.collection-search-clear:hover {
+    background-color: var(--color-brown);
+    color: var(--color-paper);
+}
+
+.collection-search-clear:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Segítő szöveg
+   ========================================= */
+
+.collection-search-hint {
+    margin: 8px 0 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .collection-search {
+        margin-bottom: 16px;
+    }
+
+    .collection-search-wrapper {
+        gap: 10px;
+        min-height: 50px;
+        padding: 4px 12px;
+    }
+
+    .collection-search-input {
+        font-size: 16px;
+    }
+
+    .collection-search-icon {
+        width: 19px;
+        height: 19px;
+    }
+
+    .collection-search-clear {
+        width: 44px;
+        height: 44px;
+    }
+
+    .collection-search-hint {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .collection-search-wrapper,
+    .collection-search-clear {
+        transition: none;
+    }
+}

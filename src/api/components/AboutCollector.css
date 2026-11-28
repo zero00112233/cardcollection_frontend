@@ -1,0 +1,433 @@
+
+/* =========================================
+   Főoldal - A gyűjtő bemutatkozása
+   ========================================= */
+
+.about-collector {
+    width: 100%;
+    padding: 80px 24px;
+
+    background-color: var(--color-paper);
+    border-bottom: 1px solid var(--color-gold);
+}
+
+.about-collector-container {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.7fr)
+        minmax(0, 1.3fr);
+
+    align-items: start;
+    gap: 64px;
+
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   A gyűjtő portréja
+   ========================================= */
+
+.collector-portrait {
+    width: 100%;
+    min-width: 0;
+    max-width: 380px;
+
+    margin: 0 auto;
+}
+
+.collector-portrait-frame {
+    position: relative;
+
+    padding: 10px;
+
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-gold);
+
+    box-shadow: 0 12px 30px rgba(48, 37, 30, 0.12);
+}
+
+/* Belső díszkeret */
+
+.collector-portrait-frame::after {
+    content: "";
+
+    position: absolute;
+    inset: 5px;
+
+    border: 1px solid var(--color-gold);
+    pointer-events: none;
+}
+
+/* Portréfotó */
+
+.collector-portrait-image {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* =========================================
+   Név és megnevezés
+   ========================================= */
+
+.collector-portrait-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 20px;
+
+    text-align: center;
+}
+
+.collector-name {
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+.collector-role {
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-style: italic;
+}
+
+/* Kártyaszimbólumok a név alatt */
+
+.collector-symbols {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+
+    margin-top: 12px;
+
+    color: var(--color-gold);
+
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* =========================================
+   Bemutatkozó szöveg
+   ========================================= */
+
+.about-collector-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.about-collector-eyebrow {
+    display: block;
+
+    margin-bottom: 16px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.about-collector-title {
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+/* =========================================
+   Díszítő elválasztó
+   ========================================= */
+
+.about-collector-ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 24px 0;
+
+    color: var(--color-gold);
+}
+
+.about-collector-ornament span:first-child,
+.about-collector-ornament span:last-child {
+    display: block;
+
+    width: 48px;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+.about-collector-ornament span:nth-child(2) {
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* =========================================
+   Hosszabb bemutatkozás
+   ========================================= */
+
+.about-collector-biography {
+    width: 100%;
+    min-width: 0;
+}
+
+.about-collector-text {
+    margin: 0 0 22px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.9;
+
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.about-collector-text:last-child {
+    margin-bottom: 0;
+}
+
+/* Opcionális alcímek */
+
+.about-collector-biography h3 {
+    margin: 28px 0 12px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    text-align: left;
+}
+
+/* =========================================
+   Kapcsolatfelvétel
+   ========================================= */
+
+.about-collector-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    margin-top: 32px;
+}
+
+.about-collector-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    min-height: 50px;
+    max-width: 100%;
+    padding: 12px 24px;
+
+    font-size: 14px;
+    text-decoration: none;
+    white-space: normal;
+}
+
+.about-collector-button span {
+    flex-shrink: 0;
+
+    font-size: 20px;
+
+    transition: transform 0.2s ease;
+}
+
+.about-collector-button:hover span {
+    transform: translateX(4px);
+}
+
+/* =========================================
+   Tablet nézet
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .about-collector {
+        padding: 56px 24px;
+    }
+
+    .about-collector-container {
+        gap: 32px;
+    }
+
+    .collector-name {
+        font-size: 28px;
+    }
+
+    .collector-role {
+        font-size: 18px;
+    }
+
+    .about-collector-text {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .about-collector {
+        padding: 44px 20px;
+
+        background-color: var(--color-parchment);
+    }
+
+    .about-collector-container {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 32px;
+    }
+
+    /* Portré */
+
+    .collector-portrait {
+        max-width: 260px;
+    }
+
+    .collector-portrait-frame {
+        padding: 8px;
+
+        background-color: var(--color-paper);
+    }
+
+    .collector-portrait-caption {
+        margin-top: 16px;
+    }
+
+    .collector-name {
+        font-size: 28px;
+    }
+
+    .collector-role {
+        font-size: 18px;
+    }
+
+    .collector-symbols {
+        gap: 12px;
+
+        font-size: 18px;
+    }
+
+    /* Bemutatkozás fejléce */
+
+    .about-collector-content {
+        text-align: center;
+    }
+
+    .about-collector-eyebrow {
+        margin-bottom: 12px;
+
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .about-collector-title {
+        font-size: clamp(32px, 7vw, 44px);
+    }
+
+    .about-collector-ornament {
+        justify-content: center;
+
+        margin: 20px 0;
+    }
+
+    /* Hosszabb szöveg mobilon */
+
+    .about-collector-text {
+        font-size: 15px;
+        line-height: 1.85;
+
+        margin-bottom: 20px;
+
+        text-align: left;
+    }
+
+    .about-collector-biography h3 {
+        font-size: 25px;
+    }
+
+    /* Kapcsolatfelvétel gomb */
+
+    .about-collector-actions {
+        justify-content: center;
+
+        margin-top: 28px;
+    }
+
+    .about-collector-button {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+/* =========================================
+   Keskeny mobiltelefonok
+   ========================================= */
+
+@media (max-width: 359.98px) {
+
+    .about-collector {
+        padding: 36px 14px;
+    }
+
+    .collector-portrait {
+        max-width: 220px;
+    }
+
+    .about-collector-title {
+        font-size: 30px;
+    }
+
+    .about-collector-text {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   Csökkentett animáció
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-collector-button span {
+        transition: none;
+    }
+
+    .about-collector-button:hover span {
+        transform: none;
+    }
+}

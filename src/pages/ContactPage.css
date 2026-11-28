@@ -1,0 +1,465 @@
+
+/* =========================================
+   Kapcsolat oldal
+   ========================================= */
+
+.contact-page {
+    width: 100%;
+    padding: 48px 24px 64px;
+
+    background-color: var(--color-paper);
+    color: var(--color-walnut);
+}
+
+.contact-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   Oldal fejléce
+   ========================================= */
+
+.contact-header {
+    max-width: 760px;
+    margin: 0 auto 48px;
+
+    text-align: center;
+}
+
+.contact-eyebrow {
+    margin: 0 0 12px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.contact-title {
+    margin: 0 0 20px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+/* Díszítő elválasztó */
+
+.contact-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    margin-bottom: 20px;
+
+    color: var(--color-gold);
+}
+
+.contact-ornament span:first-child,
+.contact-ornament span:last-child {
+    width: 48px;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+.contact-ornament span:nth-child(2) {
+    font-size: 18px;
+}
+
+.contact-introduction {
+    max-width: 640px;
+    margin: 0 auto;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   Fő elrendezés
+   ========================================= */
+
+.contact-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    align-items: start;
+    gap: 48px;
+}
+
+.contact-section-title {
+    margin: 0 0 24px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* =========================================
+   Elérhetőségek kártya
+   ========================================= */
+
+.contact-details {
+    min-width: 0;
+    padding: 30px;
+
+    background-color: var(--color-parchment);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    box-shadow:
+        0 4px 16px rgba(48, 37, 30, 0.06);
+}
+
+.contact-details .contact-section-title {
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--color-gold);
+}
+
+.contact-detail-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 16px;
+    padding: 18px 0;
+
+    border-bottom:
+        1px solid rgba(155, 121, 73, 0.4);
+}
+
+.contact-detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    color: var(--color-brown);
+
+    font-family: Georgia, serif;
+    font-size: 26px;
+    line-height: 1;
+}
+
+.contact-detail-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-detail-content h3 {
+    margin: 0 0 8px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.contact-detail-content p,
+.contact-detail-content address,
+.contact-email {
+    margin: 0;
+
+    color: var(--color-walnut);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.contact-detail-content address {
+    font-style: normal;
+    white-space: pre-line;
+}
+
+.contact-email {
+    color: var(--color-olive);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.contact-email:hover {
+    color: var(--color-brown);
+}
+
+.contact-detail-content .contact-unavailable {
+    color: var(--color-olive);
+    font-style: italic;
+}
+
+/* E-mail írása gomb */
+
+.contact-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-height: 46px;
+
+    margin-top: 26px;
+    padding: 12px 16px;
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+
+    text-decoration: none;
+}
+
+.contact-button span {
+    font-size: 21px;
+    line-height: 1;
+}
+
+.contact-button:focus-visible,
+.contact-email:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   Kapcsolatfelvételi témák
+   ========================================= */
+
+.contact-topics {
+    min-width: 0;
+    padding-top: 10px;
+}
+
+.contact-topic {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 20px;
+    padding: 22px 0;
+
+    border-bottom:
+        1px solid var(--color-parchment);
+}
+
+.contact-topic-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 52px;
+    height: 52px;
+
+    background-color: var(--color-parchment);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    color: var(--color-brown);
+
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.contact-topic-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-topic-content h3 {
+    margin: 0 0 8px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.contact-topic-content p {
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.85;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Záró gondolat
+   ========================================= */
+
+.contact-closing {
+    margin-top: 56px;
+    padding-top: 36px;
+
+    border-top: 1px solid var(--color-gold);
+
+    text-align: center;
+}
+
+.contact-closing-symbols {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+    margin-bottom: 18px;
+
+    color: var(--color-gold);
+
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.contact-closing p {
+    max-width: 650px;
+    margin: 0 auto;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* =========================================
+   Tablet
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .contact-layout {
+        gap: 28px;
+    }
+
+    .contact-details {
+        padding: 24px;
+    }
+
+    .contact-topic {
+        gap: 14px;
+    }
+
+    .contact-topic-symbol {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .contact-page {
+        padding: 28px 16px 40px;
+    }
+
+    .contact-header {
+        margin-bottom: 30px;
+    }
+
+    .contact-title {
+        font-size: 38px;
+    }
+
+    .contact-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .contact-introduction {
+        font-size: 14px;
+    }
+
+    .contact-layout {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 32px;
+    }
+
+    .contact-details {
+        padding: 20px;
+    }
+
+    .contact-section-title {
+        font-size: 30px;
+        margin-bottom: 16px;
+    }
+
+    .contact-topic-content h3 {
+        font-size: 24px;
+    }
+
+    .contact-topic-content p {
+        font-size: 13px;
+    }
+
+    .contact-closing {
+        margin-top: 36px;
+        padding-top: 28px;
+    }
+
+    .contact-closing p {
+        font-size: 22px;
+    }
+}
+
+/* =========================================
+   Keskeny mobiltelefonok
+   ========================================= */
+
+@media (max-width: 359.98px) {
+
+    .contact-details {
+        padding: 16px;
+    }
+
+    .contact-detail-item {
+        gap: 10px;
+    }
+
+    .contact-detail-content h3 {
+        overflow-wrap: anywhere;
+    }
+
+    .contact-section-title {
+        font-size: 28px;
+    }
+}

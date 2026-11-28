@@ -1,0 +1,461 @@
+
+/* =========================================
+   Fényképgaléria
+   ========================================= */
+
+.card-gallery {
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+
+    justify-self: center;
+}
+
+/* =========================================
+   Képfelirat
+   ========================================= */
+
+.gallery-caption {
+    padding: 14px 8px 4px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.5;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Galéria vezérlői
+   ========================================= */
+
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.gallery-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    background-color: var(--color-parchment);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    color: var(--color-brown);
+
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.gallery-arrow:hover {
+    background-color: var(--color-brown);
+    color: var(--color-paper);
+}
+
+.gallery-counter {
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   Bélyegképek
+   ========================================= */
+
+.gallery-thumbnails {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.gallery-thumbnail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+
+    padding: 6px;
+
+    overflow: hidden;
+
+    background-color: var(--color-parchment);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 3px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.gallery-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+.gallery-thumbnail:hover {
+    border-color: var(--color-brown);
+}
+
+.gallery-thumbnail.active {
+    border-color: var(--color-olive);
+
+    box-shadow:
+        inset 0 0 0 2px var(--color-olive);
+
+    background-color: var(--color-paper);
+}
+
+/* Billentyűzetes navigáció */
+
+.gallery-arrow:focus-visible,
+.gallery-thumbnail:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .card-gallery {
+        max-width: 380px;
+    }
+
+    .gallery-thumbnails {
+        gap: 8px;
+    }
+
+    .gallery-thumbnail {
+        padding: 4px;
+    }
+
+    .gallery-arrow {
+        width: 48px;
+        height: 48px;
+    }
+
+    .gallery-caption {
+        font-size: 17px;
+    }
+}
+
+
+/* =========================================
+   Kattintható fénykép
+   ========================================= */
+
+.gallery-image-button {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    cursor: zoom-in;
+}
+
+.gallery-image-button:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 3px;
+}
+
+.gallery-zoom-hint {
+    position: absolute;
+
+    right: 8px;
+    bottom: 8px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    background-color: var(--color-walnut);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    color: var(--color-paper);
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+
+    transition: background-color 0.2s ease;
+}
+
+.gallery-image-button:hover .gallery-zoom-hint {
+    background-color: var(--color-olive);
+}
+
+/* =========================================
+   Teljes képernyős képnézegető
+   ========================================= */
+
+.gallery-viewer .modal-content {
+    background-color: var(--color-walnut);
+    color: var(--color-paper);
+
+    border: none;
+    border-radius: 0;
+}
+
+/* Fejléc */
+
+.gallery-viewer .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 16px 28px;
+
+    border-bottom:
+        1px solid var(--color-gold);
+}
+
+.gallery-viewer-title {
+    min-width: 0;
+
+    color: var(--color-paper);
+
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+/* Bezárógomb */
+
+.gallery-viewer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    color: var(--color-paper);
+
+    font-size: 34px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.gallery-viewer-close:hover {
+    background-color: var(--color-brown);
+}
+
+/* =========================================
+   Fénykép megjelenítése
+   ========================================= */
+
+.gallery-viewer .modal-body {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+
+    gap: 16px;
+    padding: 24px;
+
+    overflow: hidden;
+}
+
+.gallery-viewer-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 0;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+}
+
+.gallery-viewer-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Képfelirat */
+
+.gallery-viewer-caption {
+    flex-shrink: 0;
+
+    max-height: 20vh;
+
+    margin: 0;
+    padding: 8px 12px;
+
+    color: var(--color-parchment);
+
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.5;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+}
+
+/* =========================================
+   Képnézegető lapozógombjai
+   ========================================= */
+
+.gallery-viewer .gallery-controls {
+    flex-shrink: 0;
+
+    width: 100%;
+    max-width: 440px;
+
+    margin: 0 auto;
+    padding-top: 12px;
+
+    border-top:
+        1px solid var(--color-gold);
+}
+
+.gallery-viewer .gallery-arrow {
+    width: 50px;
+    height: 50px;
+
+    background-color: transparent;
+
+    color: var(--color-paper);
+}
+
+.gallery-viewer .gallery-arrow:hover {
+    background-color: var(--color-brown);
+}
+
+.gallery-viewer .gallery-counter {
+    color: var(--color-parchment);
+}
+
+.gallery-viewer-close:focus-visible,
+.gallery-viewer .gallery-arrow:focus-visible {
+    outline: 2px solid var(--color-parchment);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .gallery-viewer .modal-header {
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .gallery-viewer-title {
+        font-size: 24px;
+    }
+
+    .gallery-viewer .modal-body {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .gallery-viewer-caption {
+        font-size: 18px;
+    }
+
+    .gallery-zoom-hint {
+        right: 4px;
+        bottom: 4px;
+
+        padding: 8px 10px;
+
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gallery-zoom-hint {
+        transition: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gallery-arrow,
+    .gallery-thumbnail {
+        transition: none;
+    }
+
+}

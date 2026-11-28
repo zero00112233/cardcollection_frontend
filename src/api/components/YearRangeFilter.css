@@ -1,0 +1,189 @@
+
+.year-range-filter {
+    min-width: 0;
+
+    margin: 20px 0;
+    padding: 18px 0;
+
+    border: 0;
+    border-top: 1px solid var(--color-gold);
+    border-bottom: 1px solid var(--color-gold);
+}
+
+.year-range-title {
+    float: none;
+
+    width: auto;
+
+    margin-bottom: 12px;
+    padding-right: 8px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Évszámmezők */
+
+.year-range-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.year-range-field {
+    min-width: 0;
+}
+
+.year-range-field label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--color-brown);
+
+    font-size: 12px;
+}
+
+.year-range-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+
+    background-color: var(--color-paper);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    color: var(--color-walnut);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+}
+
+.year-range-input:focus {
+    background-color: var(--color-paper);
+
+    border-color: var(--color-olive);
+
+    box-shadow:
+        0 0 0 3px rgba(104, 112, 90, 0.15);
+}
+
+/* Számmezők nyilainak elrejtése */
+
+.year-range-input::-webkit-inner-spin-button,
+.year-range-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.year-range-input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* Előre meghatározott korszakok */
+
+.year-range-presets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    margin-top: 14px;
+}
+
+.year-range-preset {
+    min-height: 36px;
+
+    padding: 8px 4px;
+
+    background-color: var(--color-paper);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.year-range-preset:hover {
+    background-color: var(--color-brown);
+    color: var(--color-paper);
+}
+
+.year-range-preset.active {
+    background-color: var(--color-olive);
+    border-color: var(--color-olive);
+    color: white;
+}
+
+.year-range-preset:focus-visible,
+.year-range-clear:focus-visible {
+    outline: 2px solid var(--color-walnut);
+    outline-offset: 3px;
+}
+
+/* Évszámszűrés törlése */
+
+.year-range-clear {
+    display: block;
+
+    margin-top: 12px;
+    padding: 4px 0;
+
+    background: transparent;
+    border: none;
+
+    color: var(--color-brown);
+
+    font-size: 12px;
+    text-decoration: underline;
+
+    cursor: pointer;
+}
+
+.year-range-error {
+    margin: 8px 0 0;
+
+    color: #963C35;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Mobilnézet */
+
+@media (max-width: 767.98px) {
+
+    .year-range-input {
+        min-height: 46px;
+        font-size: 16px;
+    }
+
+    .year-range-preset {
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .year-range-clear {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .year-range-preset {
+        transition: none;
+    }
+}

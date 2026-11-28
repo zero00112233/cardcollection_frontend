@@ -1,0 +1,861 @@
+
+/* =========================================
+   Részletes kártyaadatlap
+   ========================================= */
+
+.detail-page {
+    width: 100%;
+    padding: 28px 24px 64px;
+
+    background-color: var(--color-paper);
+    color: var(--color-walnut);
+}
+
+.detail-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   Vissza a gyűjteményhez
+   ========================================= */
+
+.detail-navigation {
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--color-gold);
+}
+
+.detail-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 44px;
+
+    color: var(--color-olive);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.detail-back-link span {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.detail-back-link:hover {
+    color: var(--color-brown);
+}
+
+.detail-back-link:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   Fő elrendezés
+   ========================================= */
+
+.detail-main {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    align-items: start;
+    gap: 56px;
+}
+
+/* =========================================
+   Borítókép és képkeret
+   ========================================= */
+
+.detail-cover {
+    width: 100%;
+    max-width: 480px;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 12px;
+
+    justify-self: center;
+
+    background-color: var(--color-parchment);
+
+    border: 1px solid var(--color-gold);
+
+    box-shadow:
+        0 5px 20px rgba(48, 37, 30, 0.08);
+}
+
+.detail-cover-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    padding: 18px;
+
+    overflow: hidden;
+
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-gold);
+}
+
+.detail-cover-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Helyettesítő megjelenés */
+
+.detail-cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 12px;
+
+    color: var(--color-brown);
+
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.detail-placeholder-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42%;
+    aspect-ratio: 2 / 3;
+
+    border: 3px double var(--color-gold);
+    border-radius: 6px;
+
+    color: var(--color-gold);
+
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 6vw, 88px);
+}
+
+/* =========================================
+   Kártyapakli információi
+   ========================================= */
+
+.detail-information {
+    min-width: 0;
+    padding-top: 6px;
+}
+
+.detail-identifier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 16px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+
+    text-transform: uppercase;
+}
+
+.detail-identifier span {
+    padding: 5px 10px;
+
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-gold);
+
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.detail-title {
+    margin: 0 0 12px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 600;
+    line-height: 1.1;
+
+    overflow-wrap: anywhere;
+}
+
+.detail-subtitle {
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-style: italic;
+}
+
+/* Díszítő elválasztó */
+
+.detail-ornament {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 24px 0;
+
+    color: var(--color-gold);
+}
+
+.detail-ornament span:first-child,
+.detail-ornament span:last-child {
+    flex: 1;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+.detail-ornament span:nth-child(2) {
+    font-size: 18px;
+}
+
+/* =========================================
+   Szekciócímek
+   ========================================= */
+
+.detail-section-title {
+    margin: 0 0 20px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* =========================================
+   Alapadatok
+   ========================================= */
+
+.detail-facts {
+    margin: 0;
+}
+
+.detail-fact {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr);
+
+    align-items: start;
+    gap: 20px;
+
+    padding: 13px 0;
+
+    border-bottom:
+        1px solid var(--color-parchment);
+}
+
+.detail-fact dt {
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.detail-fact dd {
+    margin: 0;
+
+    color: var(--color-walnut);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   Technikai adatok
+   ========================================= */
+
+.detail-technical {
+    margin-top: 48px;
+    padding-top: 32px;
+
+    border-top: 1px solid var(--color-gold);
+}
+
+.detail-technical-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin: 0;
+}
+
+.detail-technical-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 150px;
+
+    padding: 22px 16px;
+
+    background-color: var(--color-parchment);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    text-align: center;
+}
+
+.detail-technical-symbol {
+    color: var(--color-brown);
+
+    font-family: Georgia, serif;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.detail-technical-value {
+    order: 1;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+.detail-technical-label {
+    order: 2;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* =========================================
+   Betöltési és hibaállapot
+   ========================================= */
+
+.detail-status {
+    max-width: 640px;
+
+    margin: 0 auto;
+    padding: 64px 16px;
+
+    text-align: center;
+}
+
+.detail-status .spinner-border {
+    color: var(--color-gold);
+}
+
+.detail-status-symbol {
+    margin-bottom: 12px;
+
+    color: var(--color-gold);
+
+    font-family: Georgia, serif;
+    font-size: 64px;
+}
+
+.detail-status p {
+    margin: 18px 0;
+
+    color: var(--color-brown);
+    font-size: 14px;
+}
+
+/* =========================================
+   Tablet
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .detail-main {
+        gap: 28px;
+    }
+
+    .detail-title {
+        font-size: 42px;
+    }
+
+    .detail-cover-frame {
+        padding: 12px;
+    }
+
+    .detail-fact {
+        gap: 12px;
+    }
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .detail-page {
+        padding: 16px 16px 40px;
+    }
+
+    .detail-navigation {
+        margin-bottom: 20px;
+    }
+
+    .detail-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .detail-cover {
+        max-width: 380px;
+        padding: 8px;
+    }
+
+    .detail-information {
+        padding-top: 0;
+    }
+
+    .detail-identifier {
+        justify-content: center;
+        font-size: 10px;
+    }
+
+    .detail-title {
+        font-size: 38px;
+        text-align: center;
+    }
+
+    .detail-subtitle {
+        font-size: 22px;
+        text-align: center;
+    }
+
+    .detail-ornament {
+        margin: 20px 0;
+    }
+
+    .detail-section-title {
+        font-size: 28px;
+    }
+
+    .detail-technical {
+        margin-top: 32px;
+        padding-top: 24px;
+    }
+
+    .detail-technical-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .detail-technical-card {
+        min-height: 130px;
+        padding: 16px 10px;
+    }
+
+    .detail-technical-value {
+        font-size: 26px;
+    }
+
+    .detail-technical-label {
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   Keskeny mobiltelefonok
+   ========================================= */
+
+@media (max-width: 359.98px) {
+
+    .detail-title {
+        font-size: 32px;
+    }
+
+    .detail-fact dt,
+    .detail-fact dd {
+        font-size: 12px;
+    }
+
+    .detail-technical-value {
+        font-size: 23px;
+    }
+
+
+/* =========================================
+   Hiányzó adatok megjelenítése
+   ========================================= */
+
+.detail-unknown-value {
+    color: var(--color-olive);
+    font-weight: 400;
+    font-style: italic;
+}
+
+.detail-technical-value .detail-unknown-value {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* =========================================
+   Adatokkal kapcsolatos megjegyzés
+   ========================================= */
+
+.detail-data-note {
+    margin: 20px 0 0;
+    padding: 14px 0 0;
+
+    border-top:
+        1px solid var(--color-parchment);
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+@media (max-width: 767.98px) {
+
+    .detail-technical-value .detail-unknown-value {
+        font-size: 13px;
+    }
+
+    .detail-data-note {
+        font-size: 11px;
+    }
+}
+}
+.detail-page .detail-fact dd .detail-unknown-value,
+.detail-page .detail-technical-value .detail-unknown-value {
+    color: #68705A !important;
+    font-weight: 400 !important;
+    font-style: italic !important;
+    font-family: var(--font-body);
+}
+
+.detail-page .detail-technical-value .detail-unknown-value {
+    font-size: 15px;
+}
+
+
+/* =========================================
+   Történeti leírás
+   ========================================= */
+
+.detail-history {
+    margin-top: 48px;
+    padding-top: 36px;
+
+    border-top: 1px solid var(--color-gold);
+}
+
+.detail-history-inner {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Kisebb felvezető cím */
+
+.detail-history-eyebrow {
+    margin: 0 0 10px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+
+    text-transform: uppercase;
+}
+
+/* Szekció címe */
+
+.detail-history-title {
+    margin: 0 0 18px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Díszítő elválasztó */
+
+.detail-history-ornament {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 26px;
+
+    color: var(--color-gold);
+}
+
+.detail-history-ornament span:first-child,
+.detail-history-ornament span:last-child {
+    width: 48px;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+.detail-history-ornament span:nth-child(2) {
+    font-size: 18px;
+}
+
+/* Történeti szöveg */
+
+.detail-history-text {
+    color: var(--color-walnut);
+
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.95;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    text-align: left;
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .detail-history {
+        margin-top: 32px;
+        padding-top: 28px;
+    }
+
+    .detail-history-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .detail-history-title {
+        font-size: 32px;
+    }
+
+    .detail-history-text {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+}
+
+/* =========================================
+   Végleges betöltési és hibaállapotok
+   ========================================= */
+
+.detail-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 340px;
+    max-width: 640px;
+
+    margin: 0 auto;
+    padding: 48px 16px;
+
+    text-align: center;
+}
+
+.detail-status-title {
+    margin: 16px 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.detail-status p {
+    max-width: 480px;
+
+    margin: 16px auto 24px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Betöltésjelző */
+
+.detail-loading-content .spinner-border {
+    width: 42px;
+    height: 42px;
+
+    color: var(--color-gold);
+
+    border-width: 3px;
+}
+
+/* Díszítő elválasztó */
+
+.detail-status-ornament {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--color-gold);
+}
+
+.detail-status-ornament span:first-child,
+.detail-status-ornament span:last-child {
+    width: 48px;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+/* Hibaállapot gombjai */
+
+.detail-status-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+.detail-status-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    min-height: 46px;
+
+    padding: 10px 20px;
+
+    font-size: 13px;
+}
+
+.detail-status-back {
+    background-color: transparent;
+
+    border: 1px solid var(--color-gold);
+    border-radius: 6px;
+
+    color: var(--color-brown);
+
+    font-weight: 500;
+}
+
+.detail-status-back:hover {
+    background-color: var(--color-parchment);
+    border-color: var(--color-brown);
+
+    color: var(--color-brown);
+}
+
+.detail-status-actions .btn:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 3px;
+}
+
+/* Mobilnézet */
+
+@media (max-width: 767.98px) {
+
+    .detail-status {
+        min-height: 300px;
+        padding: 32px 8px;
+    }
+
+    .detail-status-title {
+        font-size: 32px;
+    }
+
+    .detail-status p {
+        font-size: 14px;
+    }
+
+    .detail-status-actions {
+        flex-direction: column;
+        max-width: 320px;
+    }
+
+    .detail-status-actions .btn {
+        width: 100%;
+    }
+}
+

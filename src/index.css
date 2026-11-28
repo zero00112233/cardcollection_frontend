@@ -1,0 +1,62 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
+:root {
+    --color-walnut: #30251E;
+    --color-brown: #594331;
+    --color-parchment: #D8C6A2;
+    --color-paper: #EFE5D0;
+    --color-gold: #9B7949;
+    --color-olive: #68705A;
+
+    --font-heading: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Inter", Arial, sans-serif;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-paper);
+    color: var(--color-walnut);
+    font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-brown);
+    font-weight: 600;
+}
+
+a {
+    color: var(--color-brown);
+}
+
+a:hover {
+    color: var(--color-olive);
+}
+
+.btn-collection {
+    background-color: var(--color-olive);
+    border: 1px solid var(--color-olive);
+    color: #fff;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+.btn-collection:hover,
+.btn-collection:active {
+    background-color: var(--color-brown);
+    border-color: var(--color-brown);
+    color: #fff;
+}
+
+.btn-collection:focus-visible {
+    outline: 2px solid var(--color-walnut);
+    outline-offset: 3px;
+}

@@ -1,0 +1,398 @@
+
+/* =========================================
+   Egységes lábléc
+   ========================================= */
+
+.site-footer {
+    width: 100%;
+
+    background-color: var(--color-walnut);
+    color: var(--color-parchment);
+
+    border-top: 3px solid var(--color-gold);
+
+    padding: 56px 24px 24px;
+}
+
+.site-footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.site-footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 0.8fr)
+        minmax(0, 1fr);
+
+    gap: 64px;
+
+    padding-bottom: 40px;
+}
+
+/* =========================================
+   A gyűjtemény arculata
+   ========================================= */
+
+.footer-brand-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-paper);
+}
+
+.footer-brand-link:hover {
+    color: var(--color-paper);
+}
+
+.footer-brand-symbols {
+    display: flex;
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    color: var(--color-parchment);
+
+    font-family: Georgia, serif;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.footer-brand-title {
+    color: var(--color-paper);
+
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.footer-brand-subtitle {
+    margin-top: 8px;
+
+    color: var(--color-parchment);
+
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+.footer-description {
+    max-width: 340px;
+
+    margin: 20px 0 0;
+
+    color: var(--color-parchment);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+/* =========================================
+   Oszlopok címei
+   ========================================= */
+
+.footer-heading {
+    margin: 0 0 20px;
+
+    color: var(--color-paper);
+
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.footer-heading::after {
+    content: "";
+
+    display: block;
+
+    width: 32px;
+    height: 1px;
+
+    margin-top: 12px;
+
+    background-color: var(--color-gold);
+}
+
+/* =========================================
+   Navigáció
+   ========================================= */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.footer-links a {
+    display: inline-block;
+
+    color: var(--color-parchment);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-paper);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* =========================================
+   Kapcsolatfelvétel
+   ========================================= */
+
+.footer-contact .footer-description {
+    margin-top: 0;
+}
+
+.footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 20px;
+
+    color: var(--color-paper);
+
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.footer-contact-link:hover {
+    color: var(--color-parchment);
+}
+
+.footer-contact-link span:first-child {
+    font-size: 20px;
+}
+
+.footer-contact-link span:last-child {
+    font-size: 20px;
+
+    transition: transform 0.2s ease;
+}
+
+.footer-contact-link:hover span:last-child {
+    transform: translateX(4px);
+}
+
+/* =========================================
+   Lábléc alsó része
+   ========================================= */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding-top: 24px;
+
+    border-top: 1px solid
+        rgba(216, 198, 162, 0.35);
+}
+
+.footer-copyright {
+    margin: 0;
+
+    color: var(--color-parchment);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer-back-to-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-height: 44px;
+    padding: 8px 0;
+
+    background: transparent;
+    border: none;
+
+    color: var(--color-parchment);
+
+    font-family: var(--font-body);
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+.footer-back-to-top span {
+    font-size: 20px;
+
+    transition: transform 0.2s ease;
+}
+
+.footer-back-to-top:hover {
+    color: var(--color-paper);
+}
+
+.footer-back-to-top:hover span {
+    transform: translateY(-4px);
+}
+
+/* Billentyűzetes navigáció */
+
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+    outline: 2px solid var(--color-parchment);
+    outline-offset: 5px;
+}
+
+/* =========================================
+   Tablet nézet
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .site-footer {
+        padding: 44px 24px 20px;
+    }
+
+    .site-footer-grid {
+        gap: 28px;
+    }
+
+    .footer-brand-title {
+        font-size: 30px;
+    }
+
+    .footer-heading {
+        font-size: 25px;
+    }
+
+    .footer-description {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .site-footer {
+        padding: 40px 20px 20px;
+    }
+
+    .site-footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+
+        padding-bottom: 28px;
+
+        text-align: center;
+    }
+
+    .footer-brand-symbols {
+        justify-content: center;
+    }
+
+    .footer-brand-title {
+        font-size: 32px;
+    }
+
+    .footer-brand-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .footer-description {
+        max-width: 340px;
+
+        margin: 16px auto 0;
+    }
+
+    .footer-heading {
+        margin-bottom: 16px;
+    }
+
+    .footer-heading::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-links {
+        gap: 4px;
+    }
+
+    .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        min-height: 44px;
+        padding: 8px 16px;
+    }
+
+    .footer-contact-link {
+        min-height: 44px;
+        margin-top: 12px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+
+        padding-top: 20px;
+
+        text-align: center;
+    }
+
+    .footer-copyright {
+        font-size: 11px;
+    }
+}
+
+/* Keskeny mobiltelefonok */
+
+@media (max-width: 359.98px) {
+
+    .site-footer {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .footer-brand-title {
+        font-size: 28px;
+    }
+}
+
+/* Csökkentett animáció */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .site-footer a,
+    .footer-contact-link span:last-child,
+    .footer-back-to-top span {
+        transition: none;
+    }
+
+    .footer-contact-link:hover span:last-child,
+    .footer-back-to-top:hover span {
+        transform: none;
+    }
+}

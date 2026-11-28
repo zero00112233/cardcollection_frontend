@@ -1,0 +1,92 @@
+
+/* =========================================
+   Kompakt gyűjteményoldal fejléc
+   ========================================= */
+
+.collection-header {
+    width: 100%;
+    padding: 18px 24px;
+
+    background-color: var(--color-parchment);
+    border-bottom: 1px solid var(--color-gold);
+}
+
+.collection-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Oldalcím */
+
+.collection-header-title {
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Paklik száma */
+
+.collection-header-count {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+}
+
+.collection-header-count strong {
+    font-weight: 600;
+}
+
+.collection-header-count-symbol {
+    color: var(--color-gold);
+
+    font-family: Georgia, serif;
+    font-size: 20px;
+    line-height: 1;
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .collection-header {
+        padding: 14px 16px;
+    }
+
+    .collection-header-title {
+        font-size: 30px;
+    }
+
+    .collection-header-count {
+        font-size: 12px;
+    }
+
+    .collection-header-count-symbol {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 359.98px) {
+
+    .collection-header-title {
+        font-size: 26px;
+    }
+
+    .collection-header-container {
+        gap: 8px;
+    }
+}
