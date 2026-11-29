@@ -26,3 +26,32 @@
 .site-footer {
     flex-shrink: 0;
 }
+/* =========================================
+   Nyilvános weboldal színvilága
+   ========================================= */
+
+.site-layout,
+.mobile-filter-panel,
+.gallery-viewer {
+    --color-olive: #5A0F1C;
+     --color-burgundy-dark: #3D0A13;
+}
+/* Nyilvános gombok hover és active állapota */
+
+.site-layout .btn-collection:hover,
+.site-layout .btn-collection:active {
+    background-color: var(--color-burgundy-dark);
+    border-color: var(--color-burgundy-dark);
+    color: #fff;
+}
+/* Paklikártyák hover állapota */
+
+.site-layout .catalog-card:hover,
+.site-layout .featured-card:hover {
+    border-color: var(--color-burgundy-dark);
+}
+
+.site-layout .catalog-card:hover .catalog-card-details,
+.site-layout .featured-card:hover .featured-card-link {
+    color: var(--color-burgundy-dark);
+}

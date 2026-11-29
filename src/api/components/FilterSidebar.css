@@ -45,7 +45,7 @@
 
 .filter-card .form-select:focus {
     border-color: var(--color-olive);
-    box-shadow: 0 0 0 3px rgba(104, 112, 90, 0.18);
+   box-shadow: 0 0 0 3px rgba(90, 15, 28, 0.18);
 }
 
 /* Szűrők törlése */
@@ -258,7 +258,7 @@
 /* Aktív szűrők kiemelése */
 
 .filter-active .form-label {
-    color: #48523B;
+   color: #3D0A13;
     font-weight: 700;
 }
 

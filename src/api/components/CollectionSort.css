@@ -84,7 +84,7 @@
     border-color: var(--color-olive);
 
     box-shadow:
-        0 0 0 3px rgba(104, 112, 90, 0.15);
+        0 0 0 3px rgba(90, 15, 28, 0.15);
 }
 
 .collection-sort-select option {
