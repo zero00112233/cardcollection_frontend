@@ -1,0 +1,577 @@
+
+/* =========================================
+   Adminisztrációs színvilág és elrendezés
+   ========================================= */
+
+.admin-shell {
+    --admin-walnut: #30251E;
+    --admin-brown: #594331;
+    --admin-parchment: #D8C6A2;
+    --admin-paper: #EFE5D0;
+    --admin-gold: #9B7949;
+    --admin-olive: #68705A;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    background-color: var(--admin-paper);
+    color: var(--admin-brown);
+
+    font-family: "Inter", sans-serif;
+}
+
+/* =========================================
+   Fejléc
+   ========================================= */
+
+.admin-shell-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    min-height: 78px;
+    padding: 14px 28px;
+
+    background-color: var(--admin-walnut);
+    border-bottom: 1px solid var(--admin-gold);
+}
+
+.admin-shell-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    min-width: 0;
+
+    color: var(--admin-parchment);
+    text-decoration: none;
+}
+
+.admin-shell-brand:hover {
+    color: var(--admin-paper);
+}
+
+.admin-brand-symbol {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: var(--admin-gold);
+}
+
+.admin-brand-title {
+    display: block;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.admin-brand-subtitle {
+    display: block;
+    margin-top: 5px;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.admin-header-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+}
+
+.admin-header-user {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    text-align: right;
+    color: var(--admin-parchment);
+    font-size: 13px;
+}
+
+.admin-header-user small {
+    font-size: 10px;
+    color: #BBA98C;
+}
+
+.admin-logout-button {
+    padding: 10px 18px;
+
+    background: transparent;
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+
+    color: var(--admin-parchment);
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.admin-logout-button:hover {
+    background-color: var(--admin-brown);
+    color: var(--admin-paper);
+}
+
+.admin-logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   Oldalsáv és tartalom
+   ========================================= */
+
+.admin-shell-body {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+
+    flex: 1;
+}
+
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 16px 20px;
+
+    background-color: var(--admin-brown);
+    border-right: 1px solid var(--admin-gold);
+}
+
+.admin-navigation {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.admin-nav-label {
+    margin: 0 0 10px;
+    padding: 0 12px;
+
+    color: var(--admin-parchment);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.admin-nav-section {
+    margin-top: 26px;
+}
+
+.admin-nav-link {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    min-height: 44px;
+    padding: 12px;
+
+    border-radius: 4px;
+
+    color: var(--admin-parchment);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: background-color 0.2s ease;
+}
+
+.admin-nav-link span {
+    display: inline-flex;
+    justify-content: center;
+
+    width: 20px;
+
+    font-size: 18px;
+    line-height: 1;
+}
+
+a.admin-nav-link:hover {
+    background-color: rgba(239, 229, 208, 0.1);
+    color: var(--admin-paper);
+}
+
+a.admin-nav-link.active {
+    background-color: var(--admin-olive);
+    color: #FFFFFF;
+}
+
+.admin-nav-disabled {
+    color: #C5B49B;
+    cursor: default;
+}
+
+.admin-sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.admin-sidebar-footer .admin-nav-link {
+    border-top: 1px solid var(--admin-gold);
+    border-radius: 0;
+}
+
+/* =========================================
+   Központi tartalom
+   ========================================= */
+
+.admin-main-content {
+    min-width: 0;
+    padding: 36px;
+}
+
+.admin-page-header {
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid var(--admin-gold);
+}
+
+.admin-page-eyebrow {
+    margin-bottom: 8px;
+
+    color: var(--admin-olive);
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.admin-page-header h1 {
+    margin: 0 0 10px;
+
+    color: var(--admin-brown);
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 44px;
+    font-weight: 600;
+}
+
+.admin-page-header p {
+    margin-bottom: 0;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.admin-content-panel {
+    padding: 28px;
+
+    background-color: var(--admin-parchment);
+    border: 1px solid var(--admin-gold);
+    border-radius: 5px;
+}
+
+.admin-content-panel h2 {
+    margin-bottom: 14px;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.admin-content-panel p {
+    margin-bottom: 0;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   Hibaüzenetek és fókuszjelzés
+   ========================================= */
+
+.admin-shell-error {
+    margin-bottom: 24px;
+    padding: 14px;
+
+    background-color: #F1DDDA;
+    border: 1px solid #963C35;
+    border-radius: 4px;
+
+    color: #963C35;
+    font-size: 13px;
+}
+
+.admin-shell a:focus-visible,
+.admin-shell button:focus-visible {
+    outline: 2px solid var(--admin-gold);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Mobilos menügomb
+   ========================================= */
+
+.admin-menu-toggle {
+    display: none;
+
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+
+    color: var(--admin-parchment);
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+/* =========================================
+   Önálló bejelentkezési oldal
+   ========================================= */
+
+.admin-login-standalone .admin-login-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* =========================================
+   Tablet
+   ========================================= */
+
+@media (max-width: 991.98px) {
+
+    .admin-shell-body {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .admin-main-content {
+        padding: 26px;
+    }
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .admin-shell-header {
+        gap: 12px;
+        min-height: 68px;
+        padding: 12px 16px;
+    }
+
+    .admin-menu-toggle {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .admin-shell-brand {
+        flex: 1;
+        gap: 8px;
+    }
+
+    .admin-brand-symbol {
+        display: none;
+    }
+
+    .admin-brand-title {
+        font-size: 22px;
+    }
+
+    .admin-brand-subtitle {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .admin-header-user {
+        display: none;
+    }
+
+    .admin-header-actions {
+        gap: 0;
+        flex-shrink: 0;
+    }
+
+    .admin-logout-button {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .admin-shell-body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        display: none;
+
+        padding: 20px 16px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--admin-gold);
+    }
+
+    .admin-sidebar.is-open {
+        display: flex;
+    }
+
+    .admin-sidebar-footer {
+        margin-top: 20px;
+        padding-top: 0;
+    }
+
+    .admin-main-content {
+        flex: 1;
+        padding: 24px 16px;
+    }
+
+    .admin-page-header h1 {
+        font-size: 36px;
+    }
+
+    .admin-content-panel {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 991.98px) {
+
+    .admin-shell-header {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .admin-menu-toggle {
+        width: 36px;
+        height: 40px;
+    }
+
+    .admin-brand-title {
+        font-size: 19px;
+    }
+
+    .admin-logout-button {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .admin-main-content {
+        padding: 20px 12px;
+    }}
+
+/* =========================================
+   Navigációs csoportok
+   ========================================= */
+
+.admin-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admin-nav-group + .admin-nav-group {
+    margin-top: 20px;
+}
+
+.admin-nav-group .admin-nav-label {
+    margin-bottom: 8px;
+}
+
+.admin-nav-disabled {
+    user-select: none;
+    cursor: default;
+}
+
+.admin-sidebar a.admin-nav-link.active {
+    background-color: var(--admin-olive);
+    color: #FFFFFF;
+
+    border-left: 4px solid var(--admin-gold);
+    border-radius: 4px;
+}
+
+/* =========================================
+   Reszponzív adminfelület finomítása
+   ========================================= */
+
+.admin-shell-header,
+.admin-shell-body,
+.admin-overview {
+    min-width: 0;
+}
+
+.admin-brand-title,
+.admin-page-header h1,
+.admin-content-panel {
+    overflow-wrap: anywhere;
+}
+
+.admin-header-user {
+    min-width: 0;
+    max-width: 220px;
+}
+
+.admin-header-user span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Tablet és mobil */
+
+@media (max-width: 991.98px) {
+
+    .admin-menu-toggle {
+        width: 44px;
+        height: 44px;
+    }
+
+    .admin-logout-button {
+        min-height: 44px;
+        white-space: nowrap;
+    }
+
+    .admin-nav-link {
+        min-height: 48px;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .admin-main-content {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* Keskeny mobiltelefonok */
+
+@media (max-width: 399.98px) {
+
+    .admin-brand-title {
+        font-size: 19px;
+    }
+
+    .admin-logout-button {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .admin-page-header h1 {
+        font-size: 32px;
+    }
+
+    .admin-content-panel {
+        padding: 16px;
+    }
+}

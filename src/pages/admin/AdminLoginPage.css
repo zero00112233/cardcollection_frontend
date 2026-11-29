@@ -1,0 +1,365 @@
+
+/* =========================================
+   Adminisztrátori bejelentkezési oldal
+   ========================================= */
+
+.admin-login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 65vh;
+
+    padding: 48px 24px;
+
+    background-color: var(--color-paper);
+}
+
+.admin-login-card {
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+
+    padding: 36px;
+
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-gold);
+    border-radius: 5px;
+
+    box-shadow:
+        0 8px 30px rgba(48, 37, 30, 0.1);
+}
+
+/* =========================================
+   Fejléc
+   ========================================= */
+
+.admin-login-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.admin-login-symbols {
+    margin-bottom: 16px;
+
+    color: var(--color-gold);
+
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+}
+
+.admin-login-eyebrow {
+    margin: 0 0 10px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.admin-login-header h1 {
+    margin: 0 0 16px;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-heading);
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.admin-login-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    margin-bottom: 16px;
+
+    color: var(--color-gold);
+}
+
+.admin-login-ornament span:first-child,
+.admin-login-ornament span:last-child {
+    width: 40px;
+    height: 1px;
+
+    background-color: var(--color-gold);
+}
+
+.admin-login-subtitle {
+    margin: 0;
+
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   Bejelentkezési űrlap
+   ========================================= */
+
+.admin-login-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+.admin-login-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.admin-login-field label {
+    color: var(--color-brown);
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-login-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 12px 14px;
+
+    background-color: var(--color-paper);
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+
+    color: var(--color-walnut);
+
+    font-family: var(--font-body);
+    font-size: 14px;
+}
+
+.admin-login-input::placeholder {
+    color: #817769;
+    opacity: 1;
+}
+
+.admin-login-input:focus {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 1px;
+}
+
+/* =========================================
+   Jelszó megjelenítése
+   ========================================= */
+
+.admin-password-wrapper {
+    position: relative;
+}
+
+.admin-password-wrapper .admin-login-input {
+    padding-right: 78px;
+}
+
+.admin-password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 8px;
+
+    transform: translateY(-50%);
+
+    padding: 8px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--color-olive);
+
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.admin-password-toggle:hover {
+    color: var(--color-brown);
+}
+
+/* =========================================
+   Bejelentkezés gomb
+   ========================================= */
+
+.admin-login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.admin-login-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   Hibaüzenet
+   ========================================= */
+
+.admin-login-error {
+    margin-bottom: 22px;
+    padding: 14px;
+
+    background-color: #F1DDDA;
+
+    border: 1px solid #963C35;
+    border-radius: 4px;
+
+    color: #963C35;
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   Bejelentkezés eredménye
+   ========================================= */
+
+.admin-login-result {
+    color: var(--color-brown);
+    text-align: center;
+}
+
+.admin-login-result h2 {
+    margin-bottom: 16px;
+
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.admin-login-result p {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.admin-login-result .spinner-border {
+    margin-bottom: 16px;
+    color: var(--color-olive);
+}
+
+.admin-login-success-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 20px;
+
+    border: 1px solid var(--color-olive);
+    border-radius: 50%;
+
+    color: var(--color-olive);
+    font-size: 32px;
+}
+
+.admin-login-result .admin-login-submit {
+    margin-top: 24px;
+}
+
+/* =========================================
+   Lábléc
+   ========================================= */
+
+.admin-login-footer {
+    margin-top: 28px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--color-gold);
+
+    text-align: center;
+}
+
+.admin-login-footer a {
+    color: var(--color-olive);
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+
+    text-decoration: none;
+}
+
+.admin-login-footer a:hover {
+    text-decoration: underline;
+}
+
+.admin-login-card button:focus-visible,
+.admin-login-footer a:focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .admin-login-page {
+        min-height: 0;
+        padding: 28px 16px;
+    }
+
+    .admin-login-card {
+        padding: 24px 20px;
+    }
+
+    .admin-login-header h1 {
+        font-size: 32px;
+    }
+
+    .admin-login-symbols {
+        font-size: 26px;
+    }
+
+    .admin-login-input {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 359.98px) {
+
+    .admin-login-card {
+        padding: 20px 16px;
+    }
+
+    .admin-login-header h1 {
+        font-size: 28px;
+    }
+}
