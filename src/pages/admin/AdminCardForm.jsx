@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useId } from "react";
 import "./AdminCardForm.css";
 
 /* =========================================
@@ -171,8 +171,10 @@ function AdminCardForm({
   onSave,
   onCancel,
   submitLabel = "Pakli mentése",
-   lockCardId = false,
+  lockCardId = false,
+  children,
 }) {
+  const formId = useId();
   const [values, setValues] = useState(
     () => createInitialValues(initialValues)
   );
@@ -258,120 +260,126 @@ function AdminCardForm({
   /* Űrlap megjelenítése */
 
   return (
-    <form
-      className="admin-card-form"
-      onSubmit={handleSubmit}
-    >
+    <div className="admin-card-form">
+      <form
+        id={formId}
+        className="admin-card-form-fields"
+        onSubmit={handleSubmit}
+      >
 
-      <p className="admin-form-required-note">
-        A *-gal jelölt mezők kitöltése kötelező.
-      </p>
+        <p className="admin-form-required-note">
+          A *-gal jelölt mezők kitöltése kötelező.
+        </p>
 
-      {FORM_SECTIONS.map((section) => (
+        {FORM_SECTIONS.map((section) => (
 
-        <fieldset
-          key={section.title}
-          className="admin-form-section"
-          disabled={saving}
-        >
+          <fieldset
+            key={section.title}
+            className="admin-form-section"
+            disabled={saving}
+          >
 
-          <legend>{section.title}</legend>
+            <legend>{section.title}</legend>
 
-          <div className="admin-form-grid">
+            <div className="admin-form-grid">
 
-            {section.fields.map((field) => {
+              {section.fields.map((field) => {
 
-              const message =
-                fieldErrors[field.name]?.[0];
+                const message =
+                  fieldErrors[field.name]?.[0];
 
-              const inputId =
-                `admin-form-${field.name}`;
+                const inputId =
+                  `admin-form-${field.name}`;
 
-              const commonProps = {
-                id: inputId,
-                name: field.name,
-                value: values[field.name],
-                onChange: handleChange,
-                required: field.required,
-                "aria-invalid": Boolean(message),
-                "aria-describedby": message
-                  ? `${inputId}-error`
-                  : undefined,
-              };
+                const commonProps = {
+                  id: inputId,
+                  name: field.name,
+                  value: values[field.name],
+                  onChange: handleChange,
+                  required: field.required,
+                  "aria-invalid": Boolean(message),
+                  "aria-describedby": message
+                    ? `${inputId}-error`
+                    : undefined,
+                };
 
-              return (
-                <div
-                  key={field.name}
-                  className={`admin-form-field ${
-                    field.type === "textarea"
-                      ? "admin-form-full-width"
-                      : ""
-                  }`}
-                >
+                return (
+                  <div
+                    key={field.name}
+                    className={`admin-form-field ${
+                      field.type === "textarea"
+                        ? "admin-form-full-width"
+                        : ""
+                    }`}
+                  >
 
-                  <label htmlFor={inputId}>
-                    {field.label}
+                    <label htmlFor={inputId}>
+                      {field.label}
 
-                    {field.required && (
-                      <span className="admin-required">
-                        {" *"}
-                      </span>
+                      {field.required && (
+                        <span className="admin-required">
+                          {" *"}
+                        </span>
+                      )}
+                    </label>
+
+                    {field.type === "textarea" ? (
+
+                      <textarea
+                        {...commonProps}
+                        rows={7}
+                        maxLength={20000}
+                        placeholder="A pakli története, érdekességei..."
+                      />
+
+                    ) : (
+
+                      <input
+                        {...commonProps}
+                          readOnly={lockCardId && field.name === "card_id"}
+                        type={field.type || "text"}
+                        min={
+                          field.type === "number"
+                            ? 0
+                            : undefined
+                        }
+                        max={field.max}
+                        step={
+                          field.type === "number"
+                            ? 1
+                            : undefined
+                        }
+                        maxLength={
+                          field.type === "number"
+                            ? undefined
+                            : 255
+                        }
+                      />
+
                     )}
-                  </label>
 
-                  {field.type === "textarea" ? (
+                    {message && (
+                      <small
+                        id={`${inputId}-error`}
+                        className="admin-form-field-error"
+                      >
+                        {message}
+                      </small>
+                    )}
 
-                    <textarea
-                      {...commonProps}
-                      rows={7}
-                      maxLength={20000}
-                      placeholder="A pakli története, érdekességei..."
-                    />
+                  </div>
+                );
+              })}
 
-                  ) : (
+            </div>
 
-                    <input
-                      {...commonProps}
-                        readOnly={lockCardId && field.name === "card_id"}
-                      type={field.type || "text"}
-                      min={
-                        field.type === "number"
-                          ? 0
-                          : undefined
-                      }
-                      max={field.max}
-                      step={
-                        field.type === "number"
-                          ? 1
-                          : undefined
-                      }
-                      maxLength={
-                        field.type === "number"
-                          ? undefined
-                          : 255
-                      }
-                    />
+          </fieldset>
 
-                  )}
+        ))}
 
-                  {message && (
-                    <small
-                      id={`${inputId}-error`}
-                      className="admin-form-field-error"
-                    >
-                      {message}
-                    </small>
-                  )}
+      </form>
 
-                </div>
-              );
-            })}
-
-          </div>
-
-        </fieldset>
-
-      ))}
+      {children}
 
       {error && (
         <div
@@ -395,6 +403,7 @@ function AdminCardForm({
 
         <button
           type="submit"
+          form={formId}
           className="btn btn-collection admin-form-save"
           disabled={saving}
         >
@@ -410,7 +419,7 @@ function AdminCardForm({
 
       </div>
 
-    </form>
+    </div>
   );
 }
 

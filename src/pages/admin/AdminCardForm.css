@@ -234,3 +234,11 @@
     opacity: 0.8;
     cursor: default;
 }
+.admin-card-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    min-width: 0;
+}

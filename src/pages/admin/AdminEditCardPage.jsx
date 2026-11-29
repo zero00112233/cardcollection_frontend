@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import AdminCardImages from "./AdminCardImages";
 
 import MyAxios from "../../api/MyAxios";
 import AdminCardForm from "./AdminCardForm";
@@ -101,7 +102,46 @@ function AdminEditCard({ cardId }) {
   /* =====================================
      Megjelenítés
      ===================================== */
+/* =====================================
+   Sikeres fényképfeltöltés
+   ===================================== */
 
+function handleImageUploaded(data) {
+  setCard((previous) => {
+    if (!previous) return previous;
+
+    const images = previous.images ?? [];
+
+    return {
+      ...previous,
+
+      cover_image: data.cover_image,
+
+      images: [
+        ...images.filter(
+          (image) => image.id !== data.image.id
+        ),
+        data.image,
+      ],
+    };
+  });
+}
+
+/* =====================================
+   Sikeres fényképtörlés
+   ===================================== */
+
+function handleImageRemoved(data) {
+  setCard((previous) => {
+    if (!previous) return previous;
+
+    return {
+      ...previous,
+      cover_image: data.cover_image,
+      images: data.images,
+    };
+  });
+}
   return (
     <section className="admin-edit-card-page">
 
@@ -157,17 +197,28 @@ function AdminEditCard({ cardId }) {
 
         </div>
 
-      ) : card ? (
+    
+) : card ? (
 
-        <AdminCardForm
-          initialValues={card}
-          lockCardId={true}
-          onSave={handleSave}
-          onCancel={() => navigate("/admin/cards")}
-          submitLabel="Módosítások mentése"
-        />
+  <AdminCardForm
+    initialValues={card}
+    lockCardId={true}
+    onSave={handleSave}
+    onCancel={() => navigate("/admin/cards")}
+    submitLabel="Módosítások mentése"
+  >
 
-      ) : null}
+    <AdminCardImages
+      card={card}
+      onUploaded={handleImageUploaded}
+      onRemoved={handleImageRemoved}
+      onCoverChanged={handleImageRemoved}
+    />
+
+  </AdminCardForm>
+
+) : null}
+
 
     </section>
   );
