@@ -32,7 +32,7 @@ const NAVIGATION_GROUPS = [
         label: "Eladó paklik",
         path: "/admin/for-sale",
         icon: "♦",
-        enabled: false,
+        enabled: true,
       },
     ],
   },

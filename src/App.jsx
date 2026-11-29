@@ -21,6 +21,7 @@ import AdminCardsPage from "./pages/admin/AdminCardsPage";
 import AdminCreateCardPage from "./pages/admin/AdminCreateCardPage";
 import AdminEditCardPage from "./pages/admin/AdminEditCardPage";
 import AdminFeaturedCardsPage from "./pages/admin/AdminFeaturedCardsPage";
+import AdminForSalePage from "./pages/admin/AdminForSalePage";
 
 import "./App.css";
 
@@ -155,6 +156,10 @@ function App() {
 <Route
   path="featured"
   element={<AdminFeaturedCardsPage />}
+/>
+<Route
+  path="for-sale"
+  element={<AdminForSalePage />}
 />
 
             {/* Ismeretlen adminisztrációs útvonal */}
