@@ -20,6 +20,7 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import AdminCardsPage from "./pages/admin/AdminCardsPage";
 import AdminCreateCardPage from "./pages/admin/AdminCreateCardPage";
 import AdminEditCardPage from "./pages/admin/AdminEditCardPage";
+import AdminFeaturedCardsPage from "./pages/admin/AdminFeaturedCardsPage";
 
 import "./App.css";
 
@@ -150,6 +151,10 @@ function App() {
             <Route
   path="cards/:cardId/edit"
   element={<AdminEditCardPage />}
+/>
+<Route
+  path="featured"
+  element={<AdminFeaturedCardsPage />}
 />
 
             {/* Ismeretlen adminisztrációs útvonal */}

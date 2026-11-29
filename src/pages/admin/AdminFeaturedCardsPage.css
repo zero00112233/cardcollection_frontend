@@ -1,0 +1,332 @@
+
+/* =========================================
+   Kiemelt paklik kezelése
+   ========================================= */
+
+.admin-featured-page {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+}
+
+/* =========================================
+   Kiválasztott paklik összesítése
+   ========================================= */
+
+.admin-featured-summary {
+    margin-bottom: 24px;
+    padding: 22px;
+
+    background-color: var(--admin-parchment);
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+}
+
+.admin-featured-summary h2 {
+    margin: 0 0 16px;
+
+    color: var(--admin-brown);
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.admin-featured-selected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-featured-selected span {
+    padding: 8px 14px;
+
+    background-color: var(--admin-olive);
+    border-radius: 4px;
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-featured-summary p {
+    margin: 16px 0 0;
+    font-size: 13px;
+}
+
+/* =========================================
+   Keresőmező
+   ========================================= */
+
+.admin-featured-search {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.admin-featured-search label {
+    color: var(--admin-brown);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-featured-search input {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 12px 14px;
+
+    background-color: #FAF5E9;
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+
+    color: var(--admin-brown);
+    font-size: 14px;
+}
+
+.admin-featured-search input:focus {
+    outline: 2px solid var(--admin-olive);
+    outline-offset: 2px;
+}
+
+.admin-featured-search > span {
+    color: var(--admin-brown);
+    font-size: 12px;
+}
+
+/* =========================================
+   Paklik elrendezése
+   ========================================= */
+
+.admin-featured-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+/* =========================================
+   Kiválasztható képkártya
+   ========================================= */
+
+.admin-featured-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    padding: 10px;
+
+    background-color: var(--admin-parchment);
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+
+    color: var(--admin-brown);
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.admin-featured-card:not(:disabled):hover {
+    border-color: var(--admin-olive);
+
+    box-shadow: inset 0 0 0 1px
+        var(--admin-olive);
+}
+
+.admin-featured-card:focus-visible {
+    outline: 2px solid var(--admin-olive);
+    outline-offset: 3px;
+}
+
+.admin-featured-card:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================
+   Kiválasztott pakli
+   ========================================= */
+
+.admin-featured-card.is-selected {
+    background-color: #DCE1D2;
+
+    border-color: var(--admin-olive);
+
+    box-shadow: inset 0 0 0 1px
+        var(--admin-olive);
+}
+
+/* =========================================
+   Borítókép
+   ========================================= */
+
+.admin-featured-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    padding: 10px;
+    overflow: hidden;
+
+    background-color: var(--admin-paper);
+
+    border: 1px solid var(--admin-gold);
+}
+
+.admin-featured-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.admin-featured-image > span {
+    color: var(--admin-gold);
+
+    font-family: Georgia, serif;
+    font-size: 48px;
+}
+
+.admin-featured-card.is-selected
+.admin-featured-image {
+    border-color: var(--admin-olive);
+}
+
+/* =========================================
+   Pakli adatai
+   ========================================= */
+
+.admin-featured-card-info {
+    flex: 1;
+
+    padding: 12px 4px;
+
+    overflow-wrap: anywhere;
+}
+
+.admin-featured-id {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+.admin-featured-card-info h3 {
+    margin: 6px 0;
+
+    color: var(--admin-brown);
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.admin-featured-card-info p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* =========================================
+   Kiemelés jelzése
+   ========================================= */
+
+.admin-featured-card-status {
+    width: 100%;
+
+    padding: 9px 5px;
+
+    border-radius: 3px;
+
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.admin-featured-card.is-selected
+.admin-featured-card-status {
+    background-color: var(--admin-olive);
+    color: #FFFFFF;
+}
+
+/* =========================================
+   Mentési műveletek
+   ========================================= */
+
+.admin-featured-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    gap: 14px;
+
+    margin-top: 30px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--admin-gold);
+}
+
+.admin-featured-actions .alert {
+    width: 100%;
+    margin: 0;
+}
+
+.admin-featured-actions .btn {
+    min-height: 46px;
+    padding: 12px 24px;
+
+    font-size: 14px;
+}
+
+/* =========================================
+   Reszponzív elrendezés
+   ========================================= */
+
+@media (max-width: 1199.98px) {
+
+    .admin-featured-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .admin-featured-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .admin-featured-card {
+        padding: 8px;
+    }
+
+    .admin-featured-card-info h3 {
+        font-size: 20px;
+    }
+
+    .admin-featured-summary {
+        padding: 16px;
+    }
+
+    .admin-featured-actions .btn {
+        width: 100%;
+    }
+}

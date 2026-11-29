@@ -26,7 +26,7 @@ const NAVIGATION_GROUPS = [
         label: "Kiemelt paklik",
         path: "/admin/featured",
         icon: "★",
-        enabled: false,
+        enabled: true,
       },
       {
         label: "Eladó paklik",
@@ -73,7 +73,7 @@ function AdminNavigation({ onNavigate }) {
                 className={({ isActive }) =>
                   `admin-nav-link ${isActive ? "active" : ""}`
                 }
-                onClick={onNavigate}
+               onClick={onNavigate}
               >
                 <span aria-hidden="true">
                   {item.icon}

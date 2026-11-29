@@ -168,6 +168,7 @@ function AdminCardImages({
   card,
   onUploaded,
   onRemoved,
+  onCoverChanged,
 }) {
   const inputRef = useRef(null);
 
@@ -177,10 +178,14 @@ function AdminCardImages({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-const [deletingPath, setDeletingPath] = useState(null);
-const [removeStatus, setRemoveStatus] = useState(null);
+  const [deletingPath, setDeletingPath] = useState(null);
+  const [removeStatus, setRemoveStatus] = useState(null);
+  const [settingCoverPath, setSettingCoverPath] = useState(null);
 
-const busy = uploading || deletingPath !== null;
+  const busy =
+    uploading ||
+    deletingPath !== null ||
+    settingCoverPath !== null;
   const photos = getPhotos(card);
 
   /* =====================================
@@ -450,6 +455,87 @@ async function handleRemove(photo) {
 }
 
   /* =====================================
+     Borítókép beállítása
+     ===================================== */
+
+  async function handleSetCover(photo) {
+    if (busy || photo.isCover) return;
+
+    if (typeof onCoverChanged !== "function") {
+      setRemoveStatus({
+        type: "danger",
+        text: "Hiányzik az onCoverChanged visszahívás az AdminEditCardPage komponensből.",
+      });
+      return;
+    }
+
+    setSettingCoverPath(photo.path);
+    setRemoveStatus(null);
+    setSuccess("");
+
+    try {
+      await MyAxios.get("/sanctum/csrf-cookie", {
+        timeout: 15000,
+      });
+
+      const { data } = await MyAxios.patch(
+        `/api/cards/${encodeURIComponent(card.card_id)}/images/cover`,
+        { image_path: photo.path },
+        {
+          adminRequest: true,
+          timeout: 15000,
+        }
+      );
+
+      if (
+        !Array.isArray(data?.images) ||
+        data.cover_image !== photo.path
+      ) {
+        throw new Error("Érvénytelen borítókép-válasz.");
+      }
+
+      onCoverChanged(data);
+
+      setRemoveStatus({
+        type: "success",
+        text: "A borítókép sikeresen beállítva.",
+      });
+    } catch (error) {
+      let message;
+
+      switch (error.response?.status) {
+        case 401:
+          message = "A munkameneted lejárt. Jelentkezz be újra.";
+          break;
+        case 403:
+          message = "Nincs jogosultságod a borítókép módosításához.";
+          break;
+        case 404:
+          message = "A fénykép vagy a borítóváltó végpont nem található.";
+          break;
+        case 419:
+          message = "A munkamenet ellenőrzése sikertelen.";
+          break;
+        case 422:
+          message =
+            error.response.data?.errors?.image_path?.[0] ||
+            error.response.data?.message ||
+            "A fénykép nem állítható be borítóként.";
+          break;
+        default:
+          message = "A borítóváltás eredménye nem ellenőrizhető. Frissítsd az oldalt.";
+      }
+
+      setRemoveStatus({
+        type: "danger",
+        text: message,
+      });
+    } finally {
+      setSettingCoverPath(null);
+    }
+  }
+
+  /* =====================================
      Megjelenítés
      ===================================== */
 
@@ -545,6 +631,13 @@ async function handleRemove(photo) {
       <h3 className="admin-photo-gallery-title">
         Meglévő fényképek ({photos.length})
       </h3>
+
+      {photos.length > 0 && (
+        <p className="admin-photo-selection-help">
+          Kattints a borítóképként használni kívánt fényképre.
+          A képmódosítások azonnal mentődnek.
+        </p>
+      )}
       {removeStatus && (
   <div
     className={`alert alert-${removeStatus.type}`}
@@ -573,15 +666,17 @@ async function handleRemove(photo) {
         <div className="admin-photo-grid">
 
           {photos.map((photo, index) => (
-  <PhotoThumbnail
-    key={photo.path}
-    photo={photo}
-    index={index}
-    onRemove={handleRemove}
-    busy={busy}
-    removing={deletingPath === photo.path}
-  />
-))}
+            <PhotoThumbnail
+              key={photo.path}
+              photo={photo}
+              index={index}
+              onRemove={handleRemove}
+              onSetCover={handleSetCover}
+              busy={busy}
+              removing={deletingPath === photo.path}
+              settingCover={settingCoverPath === photo.path}
+            />
+          ))}
 
         </div>
 

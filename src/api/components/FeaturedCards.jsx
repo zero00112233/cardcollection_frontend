@@ -1,54 +1,121 @@
 
-import React, { useContext } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ApiContext } from "../Context/apiContext";
+import MyAxios from "../MyAxios";
+
 import "./FeaturedCards.css";
 
-// =========================================
-// A három kiemelt pakli azonosítója
-// =========================================
+/* =========================================
+   Backend elérhetősége
+   ========================================= */
 
-const FEATURED_CARD_IDS = [
-  "F 04029",
-  "P 00149",
-  "F 10010",
-];
-
-// Backend elérhetősége
 const API_URL = (
   import.meta.env.VITE_API_URL ||
+  MyAxios.defaults.baseURL ||
   "http://127.0.0.1:8000"
 ).replace(/\/+$/, "");
 
+/* =========================================
+   Kiemelt paklik
+   ========================================= */
+
 function FeaturedCards() {
-  const { CardList } = useContext(ApiContext);
 
-  const cardList = Array.isArray(CardList) ? CardList : [];
+  const [featuredCards, setFeaturedCards] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // A kiválasztott paklik megkeresése
-  // a megadott sorrend megtartásával
-  const featuredCards = FEATURED_CARD_IDS
-    .map((id) =>
-      cardList.find(
-        (card) => String(card.card_id) === String(id)
-      )
-    )
-    .filter(Boolean);
+  /* =====================================
+     Kiemelt paklik betöltése az API-ból
+     ===================================== */
 
-  // Ha még nincs megjeleníthető pakli,
-  // ne jelenjen meg üres szakasz
+  useEffect(() => {
+
+    const controller = new AbortController();
+
+    async function loadFeaturedCards() {
+
+      try {
+
+        const { data } = await MyAxios.get(
+          "/api/featured-cards",
+          {
+            signal: controller.signal,
+            timeout: 15000,
+          }
+        );
+
+        if (controller.signal.aborted) return;
+
+        if (!Array.isArray(data)) {
+          throw new Error("Érvénytelen API-válasz.");
+        }
+
+        setFeaturedCards(data);
+
+      } catch (error) {
+
+        if (controller.signal.aborted) return;
+
+        setError(
+          "A kiemelt paklik betöltése nem sikerült."
+        );
+
+      } finally {
+
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+
+      }
+    }
+
+    loadFeaturedCards();
+
+    return () => controller.abort();
+
+  }, []);
+
+  /* =====================================
+     Betöltési állapot
+     ===================================== */
+
+  if (loading) {
+    return null;
+  }
+
+  /* Hibakezelés */
+
+  if (error) {
+    return (
+      <section className="featured-cards">
+        <div className="featured-cards-container">
+          <p role="alert">{error}</p>
+        </div>
+      </section>
+    );
+  }
+
+  /* Üres állapot */
+
   if (featuredCards.length === 0) {
     return null;
   }
+
+  /* =====================================
+     Megjelenítés
+     ===================================== */
 
   return (
     <section
       className="featured-cards"
       aria-labelledby="featured-cards-title"
     >
+
       <div className="featured-cards-container">
 
         {/* Szakasz fejléce */}
+
         <div className="featured-cards-header">
 
           <span className="featured-cards-eyebrow">
@@ -80,9 +147,11 @@ function FeaturedCards() {
         </div>
 
         {/* Kiemelt paklik */}
+
         <div className="featured-cards-grid">
 
           {featuredCards.map((card) => (
+
             <Link
               key={card.card_id}
               to={`/collection/${encodeURIComponent(card.card_id)}`}
@@ -90,10 +159,13 @@ function FeaturedCards() {
             >
 
               {/* Borítókép */}
+
               <div className="featured-card-image-wrapper">
 
                 {card.cover_image ? (
+
                   <img
+                    key={card.cover_image}
                     src={`${API_URL}/img/${encodeURIComponent(card.cover_image)}`}
                     alt={card.name || "Kártyapakli"}
                     className="featured-card-image"
@@ -102,6 +174,7 @@ function FeaturedCards() {
                       event.currentTarget.hidden = true;
                     }}
                   />
+
                 ) : null}
 
                 <div
@@ -114,9 +187,11 @@ function FeaturedCards() {
               </div>
 
               {/* Pakli adatai */}
+
               <div className="featured-card-content">
 
                 <div className="featured-card-meta">
+
                   <span>
                     {card.country || "Ismeretlen ország"}
                   </span>
@@ -128,6 +203,7 @@ function FeaturedCards() {
                       ? card.year
                       : "Ismeretlen év"}
                   </span>
+
                 </div>
 
                 <h3 className="featured-card-name">
@@ -141,25 +217,33 @@ function FeaturedCards() {
                 </p>
 
                 {card.type2 && (
+
                   <p className="featured-card-type">
                     {card.type2}
                   </p>
+
                 )}
 
                 {/* Részletek */}
+
                 <div className="featured-card-link">
+
                   <span>Részletek megtekintése</span>
+
                   <span aria-hidden="true">→</span>
+
                 </div>
 
               </div>
 
             </Link>
+
           ))}
 
         </div>
 
         {/* Teljes gyűjtemény gomb */}
+
         <div className="featured-cards-footer">
 
           <Link
@@ -167,12 +251,15 @@ function FeaturedCards() {
             className="btn btn-collection featured-cards-button"
           >
             A teljes gyűjtemény megtekintése
+
             <span aria-hidden="true">→</span>
+
           </Link>
 
         </div>
 
       </div>
+
     </section>
   );
 }
