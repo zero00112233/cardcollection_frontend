@@ -1,0 +1,383 @@
+
+/* =========================================
+   Adminisztrációs paklilista
+   ========================================= */
+
+.admin-cards-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   Eszköztár
+   ========================================= */
+
+.admin-cards-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.admin-cards-search {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    max-width: 520px;
+    min-width: 0;
+    gap: 8px;
+}
+
+.admin-cards-search label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-cards-search input {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    background-color: #FAF5E9;
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+
+    color: var(--admin-walnut);
+    font-size: 14px;
+}
+
+.admin-cards-search input:focus {
+    outline: 2px solid var(--admin-olive);
+    outline-offset: 1px;
+}
+
+.admin-add-card {
+    min-height: 46px;
+    padding: 12px 20px;
+
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+/* =========================================
+   Találatok
+   ========================================= */
+
+.admin-cards-count {
+    margin-bottom: 14px;
+
+    color: var(--admin-brown);
+    font-size: 12px;
+}
+
+.admin-cards-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+/* =========================================
+   Egy pakli sora
+   ========================================= */
+
+.admin-card-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+
+    align-items: center;
+    gap: 20px;
+
+    padding: 14px;
+
+    background-color: var(--admin-parchment);
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+}
+
+.admin-card-thumbnail {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 90px;
+
+    padding: 5px;
+    overflow: hidden;
+
+    background-color: var(--admin-paper);
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 3px;
+}
+
+.admin-card-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.admin-card-thumbnail span {
+    color: var(--admin-gold);
+
+    font-family: Georgia, serif;
+    font-size: 32px;
+}
+
+.admin-card-information {
+    min-width: 0;
+}
+
+.admin-card-id {
+    margin-bottom: 5px;
+
+    color: var(--admin-brown);
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+
+.admin-card-information h2 {
+    margin: 0 0 6px;
+
+    color: var(--admin-walnut);
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.admin-card-meta {
+    margin: 0;
+
+    color: var(--admin-brown);
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* Eladási jelölés */
+
+.admin-card-sale-badge {
+    display: inline-block;
+
+    margin-top: 8px;
+    padding: 4px 9px;
+
+    background-color: var(--admin-olive);
+    border-radius: 3px;
+
+    color: #FFFFFF;
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================================
+   Műveleti gombok
+   ========================================= */
+
+.admin-card-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.admin-card-edit,
+.admin-card-delete {
+    min-height: 40px;
+    padding: 9px 14px;
+
+    background-color: transparent;
+
+    border: 1px solid var(--admin-brown);
+    border-radius: 4px;
+
+    color: var(--admin-brown);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.admin-card-edit:not(:disabled):hover {
+    background-color: var(--admin-brown);
+    color: var(--admin-paper);
+}
+
+.admin-card-delete {
+    border-color: #963C35;
+    color: #963C35;
+}
+
+.admin-card-delete:not(:disabled):hover {
+    background-color: #963C35;
+    color: #FFFFFF;
+}
+
+.admin-card-actions button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   Lapozás
+   ========================================= */
+
+.admin-cards-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.admin-cards-pagination button {
+    min-height: 44px;
+    padding: 10px 16px;
+
+    background-color: transparent;
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+
+    color: var(--admin-brown);
+    font-size: 12px;
+}
+
+.admin-cards-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.admin-cards-pagination button:not(:disabled):hover {
+    background-color: var(--admin-parchment);
+}
+
+.admin-cards-pagination span {
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================================
+   Betöltés és üres állapot
+   ========================================= */
+
+.admin-cards-status {
+    padding: 45px 20px;
+
+    background-color: var(--admin-parchment);
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+
+    text-align: center;
+}
+
+.admin-cards-status p {
+    font-size: 14px;
+}
+
+.admin-cards-status .spinner-border {
+    margin-bottom: 16px;
+    color: var(--admin-olive);
+}
+
+.admin-empty-symbol {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--admin-gold);
+    font-size: 42px;
+}
+
+/* =========================================
+   Tablet és mobil
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .admin-cards-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .admin-cards-search {
+        max-width: none;
+    }
+
+    .admin-cards-search input {
+        font-size: 16px;
+    }
+
+    .admin-add-card {
+        width: 100%;
+    }
+
+    .admin-card-row {
+        grid-template-columns: 58px minmax(0, 1fr);
+
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .admin-card-thumbnail {
+        width: 58px;
+        height: 76px;
+    }
+
+    .admin-card-information h2 {
+        font-size: 22px;
+    }
+
+    .admin-card-actions {
+        grid-column: 1 / -1;
+
+        justify-content: flex-end;
+
+        padding-top: 10px;
+
+        border-top: 1px solid var(--admin-gold);
+    }
+
+    .admin-card-actions button {
+        min-height: 44px;
+    }
+
+    .admin-cards-pagination {
+        gap: 8px;
+    }
+
+    .admin-cards-pagination button {
+        padding: 8px 10px;
+    }
+}
+.admin-card-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+@media (max-width: 767.98px) {
+    .admin-card-edit {
+        min-height: 44px;
+    }
+}

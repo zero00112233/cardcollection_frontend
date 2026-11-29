@@ -1,0 +1,236 @@
+
+/* =========================================
+   Adminisztrációs adatbeviteli űrlap
+   ========================================= */
+
+.admin-card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+}
+
+.admin-form-required-note {
+    margin: 0;
+
+    color: var(--admin-brown);
+    font-size: 12px;
+}
+
+/* =========================================
+   Űrlapszakaszok
+   ========================================= */
+
+.admin-form-section {
+    min-width: 0;
+    margin: 0;
+    padding: 24px;
+
+    background-color: var(--admin-parchment);
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 5px;
+}
+
+.admin-form-section legend {
+    float: none;
+
+    width: auto;
+    margin: 0 0 20px;
+    padding: 0 10px;
+
+    color: var(--admin-brown);
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.admin-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+/* =========================================
+   Adatbeviteli mezők
+   ========================================= */
+
+.admin-form-field {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 8px;
+}
+
+.admin-form-field label {
+    color: var(--admin-brown);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-required {
+    color: #963C35;
+}
+
+.admin-form-field input,
+.admin-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    background-color: #FAF5E9;
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+
+    color: var(--admin-walnut);
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+.admin-form-field textarea {
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.admin-form-field input:focus,
+.admin-form-field textarea:focus {
+    outline: 2px solid var(--admin-olive);
+    outline-offset: 1px;
+}
+
+.admin-form-field input:disabled,
+.admin-form-field textarea:disabled {
+    opacity: 0.7;
+}
+
+.admin-form-full-width {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   Validációs hibák
+   ========================================= */
+
+.admin-form-field [aria-invalid="true"] {
+    border-color: #963C35;
+}
+
+.admin-form-field-error {
+    color: #963C35;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.admin-form-error {
+    padding: 16px;
+
+    background-color: #F1DDDA;
+
+    border: 1px solid #963C35;
+    border-radius: 4px;
+
+    color: #963C35;
+    font-size: 13px;
+}
+
+/* =========================================
+   Műveleti gombok
+   ========================================= */
+
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-form-cancel,
+.admin-form-save {
+    min-height: 46px;
+    padding: 12px 24px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-form-cancel {
+    background-color: transparent;
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+
+    color: var(--admin-brown);
+}
+
+.admin-form-cancel:not(:disabled):hover {
+    background-color: var(--admin-parchment);
+}
+
+.admin-form-save {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.admin-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   Mobilnézet
+   ========================================= */
+
+@media (max-width: 767.98px) {
+
+    .admin-form-section {
+        padding: 18px;
+    }
+
+    .admin-form-section legend {
+        font-size: 26px;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .admin-form-field input,
+    .admin-form-field textarea {
+        font-size: 16px;
+    }
+
+    .admin-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .admin-form-actions button {
+        width: 100%;
+    }
+}
+/* Nem módosítható mezők */
+
+.admin-form-field input[readonly] {
+    background-color: var(--admin-paper);
+    color: var(--admin-brown);
+    opacity: 0.8;
+    cursor: default;
+}

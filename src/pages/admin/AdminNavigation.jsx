@@ -5,18 +5,8 @@ import { NavLink } from "react-router-dom";
    Adminisztrációs menüpontok
    ========================================= */
 
+
 const NAVIGATION_GROUPS = [
-  {
-    title: "Általános",
-    items: [
-      {
-        label: "Áttekintés",
-        path: "/admin",
-        icon: "▦",
-        enabled: true,
-      },
-    ],
-  },
   {
     title: "Gyűjteménykezelés",
     items: [
@@ -24,18 +14,18 @@ const NAVIGATION_GROUPS = [
         label: "Paklik kezelése",
         path: "/admin/cards",
         icon: "♣",
-        enabled: false,
+        enabled: true,
       },
       {
         label: "Új pakli felvétele",
         path: "/admin/cards/new",
         icon: "＋",
-        enabled: false,
+        enabled: true,
       },
       {
-        label: "Fényképek kezelése",
-        path: "/admin/images",
-        icon: "▧",
+        label: "Kiemelt paklik",
+        path: "/admin/featured",
+        icon: "★",
         enabled: false,
       },
       {
@@ -47,6 +37,7 @@ const NAVIGATION_GROUPS = [
     ],
   },
 ];
+
 
 /* =========================================
    Navigációs komponens

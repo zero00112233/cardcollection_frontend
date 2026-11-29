@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, Navigate } from "react-router-dom";
 import { useAdminSession } from "../../api/Context/AdminSessionContext";
 import AdminNavigation from "./AdminNavigation";
 
@@ -9,6 +9,8 @@ import "./AdminLayout.css";
 function AdminLayout() {
   const {
     user,
+    checking,
+    isAdmin,
     logout,
     loggingOut,
     logoutError,
@@ -16,6 +18,19 @@ function AdminLayout() {
 
   const [menuOpen, setMenuOpen] = useState(false);
 
+  if (checking) {
+    return (
+      <div className="admin-login-page">
+        <div className="spinner-border" role="status" />
+      </div>
+    );
+  }
+
+  if (!user || !isAdmin) {
+    return <Navigate to="/admin/login" replace />;
+  }
+
+  
   return (
     <div className="admin-shell">
 
