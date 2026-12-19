@@ -1,11 +1,27 @@
-
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useLayoutEffect, useRef } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./SiteFooter.css";
 
 function SiteFooter({ hasCardsForSale = false }) {
 
+  const location = useLocation();
+  const scrollAfterNavigation = useRef(false);
+
   const currentYear = new Date().getFullYear();
+
+  // A láblécből indított navigáció után, az új oldal
+  // kirajzolása előtt állítjuk vissza a görgetési pozíciót.
+  useLayoutEffect(() => {
+    if (!scrollAfterNavigation.current) return;
+
+    scrollAfterNavigation.current = false;
+
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "instant",
+    });
+  }, [location.key]);
 
   const scrollToTop = () => {
     const reducedMotion = window.matchMedia(
@@ -16,6 +32,40 @@ function SiteFooter({ hasCardsForSale = false }) {
       top: 0,
       behavior: reducedMotion ? "instant" : "smooth",
     });
+  };
+
+  // A link kattintása csak kijelöli a következő navigációt.
+  const scrollOnNavigation = (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    const target = new URL(event.currentTarget.href, window.location.href);
+
+    // Ha ugyanarra az oldalra kattintunk, nem kell megvárni
+    // egy új útvonalat: rögtön visszagörgethetünk.
+    if (
+      target.pathname === window.location.pathname &&
+      target.search === window.location.search &&
+      target.hash === window.location.hash
+    ) {
+      scrollAfterNavigation.current = false;
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant",
+      });
+      return;
+    }
+
+    scrollAfterNavigation.current = true;
   };
 
   return (
@@ -34,6 +84,7 @@ function SiteFooter({ hasCardsForSale = false }) {
             <Link
               to="/"
               className="footer-brand-link"
+              onClick={scrollOnNavigation}
             >
 
               <div
@@ -79,27 +130,27 @@ function SiteFooter({ hasCardsForSale = false }) {
             <ul className="footer-links">
 
               <li>
-                <Link to="/">
+                <Link to="/" onClick={scrollOnNavigation}>
                   Főoldal
                 </Link>
               </li>
 
               <li>
-                <Link to="/collection">
+                <Link to="/collection" onClick={scrollOnNavigation}>
                   Gyűjtemény
                 </Link>
               </li>
 
               {hasCardsForSale && (
                 <li>
-                  <Link to="/for-sale">
+                  <Link to="/for-sale" onClick={scrollOnNavigation}>
                     Eladó paklik
                   </Link>
                 </li>
               )}
 
               <li>
-                <Link to="/contact">
+                <Link to="/contact" onClick={scrollOnNavigation}>
                   Kapcsolat
                 </Link>
               </li>
@@ -127,6 +178,7 @@ function SiteFooter({ hasCardsForSale = false }) {
             <Link
               to="/contact"
               className="footer-contact-link"
+              onClick={scrollOnNavigation}
             >
               <span aria-hidden="true">✉</span>
               Kapcsolatfelvétel

@@ -1,4 +1,3 @@
-
 /* =========================================
    Fényképgaléria
    ========================================= */
@@ -243,8 +242,9 @@
    ========================================= */
 
 .gallery-viewer .modal-content {
-    background-color: var(--color-walnut);
-    color: var(--color-paper);
+    --bs-modal-bg: #FAF7F1;
+    background: #FAF7F1 !important;
+    color: #30251E;
 
     border: none;
     border-radius: 0;
@@ -253,6 +253,8 @@
 /* Fejléc */
 
 .gallery-viewer .modal-header {
+    background: #FAF7F1 !important;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -267,7 +269,7 @@
 .gallery-viewer-title {
     min-width: 0;
 
-    color: var(--color-paper);
+    color: #30251E;
 
     font-family: var(--font-heading);
     font-size: 30px;
@@ -296,7 +298,7 @@
     border: 1px solid var(--color-gold);
     border-radius: 4px;
 
-    color: var(--color-paper);
+    color: #30251E;
 
     font-size: 34px;
     line-height: 1;
@@ -305,7 +307,8 @@
 }
 
 .gallery-viewer-close:hover {
-    background-color: var(--color-brown);
+    background-color: #5A0F1C;
+    color: #FFFFFF;
 }
 
 /* =========================================
@@ -313,6 +316,8 @@
    ========================================= */
 
 .gallery-viewer .modal-body {
+    background: #FAF7F1 !important;
+
     display: flex;
     flex-direction: column;
 
@@ -325,6 +330,8 @@
 }
 
 .gallery-viewer-stage {
+    background: #FAF7F1 !important;
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -358,7 +365,7 @@
     margin: 0;
     padding: 8px 12px;
 
-    color: var(--color-parchment);
+    color: #30251E;
 
     font-family: var(--font-heading);
     font-size: 22px;
@@ -393,20 +400,21 @@
 
     background-color: transparent;
 
-    color: var(--color-paper);
+    color: #30251E;
 }
 
 .gallery-viewer .gallery-arrow:hover {
-    background-color: var(--color-brown);
+    background-color: #5A0F1C;
+    color: #FFFFFF;
 }
 
 .gallery-viewer .gallery-counter {
-    color: var(--color-parchment);
+    color: #30251E;
 }
 
 .gallery-viewer-close:focus-visible,
 .gallery-viewer .gallery-arrow:focus-visible {
-    outline: 2px solid var(--color-parchment);
+    outline: 2px solid #5A0F1C;
     outline-offset: 4px;
 }
 

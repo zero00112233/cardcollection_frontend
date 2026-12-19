@@ -553,8 +553,8 @@ function CardDetailPage() {
                 id="detail-history-title"
                 className="detail-history-title"
               >
-                A kártyapakli története
-              </h2>
+                A kártyapakli leírása
+,              </h2>
 
               <div
                 className="detail-history-ornament"

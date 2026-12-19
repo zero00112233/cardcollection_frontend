@@ -1,26 +1,25 @@
-
 import React from "react";
 import "./YearRangeFilter.css";
 
 const YEAR_PRESETS = [
   {
-    label: "1800 előtt",
+    label: "1900 előtt",
     from: "",
-    to: "1799",
-  },
-  {
-    label: "1800–1899",
-    from: "1800",
     to: "1899",
   },
   {
-    label: "1900–1999",
-    from: "1900",
-    to: "1999",
+    label: "1945 előtt",
+    from: "",
+    to: "1944",
   },
   {
-    label: "2000-től",
-    from: "2000",
+    label: "1945–2000",
+    from: "1945",
+    to: "2000",
+  },
+  {
+    label: "2000 után",
+    from: "2001",
     to: "",
   },
 ];

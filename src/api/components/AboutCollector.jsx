@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "./AboutCollector.css";
@@ -11,9 +10,7 @@ function AboutCollector() {
     >
       <div className="about-collector-container">
 
-        {/* =====================================
-            A gyűjtő portréja
-            ===================================== */}
+        {/* A gyűjtő portréja */}
 
         <figure className="collector-portrait">
 
@@ -29,8 +26,6 @@ function AboutCollector() {
             />
 
           </div>
-
-          {/* Név és megnevezés */}
 
           <figcaption className="collector-portrait-caption">
 
@@ -56,9 +51,7 @@ function AboutCollector() {
 
         </figure>
 
-        {/* =====================================
-            Bemutatkozás
-            ===================================== */}
+        {/* Bemutatkozás */}
 
         <div className="about-collector-content">
 
@@ -70,10 +63,8 @@ function AboutCollector() {
             id="about-collector-title"
             className="about-collector-title"
           >
-            Egy életre szóló szenvedély
+            Üdvözöllek a játékkártyák világában!
           </h2>
-
-          {/* Díszítő elválasztó */}
 
           <div
             className="about-collector-ornament"
@@ -84,81 +75,129 @@ function AboutCollector() {
             <span />
           </div>
 
-          {/* =====================================
-              Bemutatkozó szöveg
-              ===================================== */}
+          {/* Bemutatkozó szöveg */}
 
           <div className="about-collector-biography">
 
             <p className="about-collector-text">
-              Már gyermekkorom óta különleges helyet
-              foglalnak el az életemben a játékkártyák.
-              Ami kezdetben egyszerű érdeklődésnek
-              indult, az az évek során igazi
-              szenvedéllyé vált.
+              Örülök, hogy véletlenül – vagy talán nem is annyira
+              véletlenül – rátaláltál a honlapomra. Ha érdekel
+              a játékkártyák világa, akkor máris van egy közös
+              érdeklődési területünk.
             </p>
 
             <p className="about-collector-text">
-              Mindig is lenyűgözött a kártyák
-              sokszínűsége, művészi megjelenése
-              és a mögöttük rejlő történelem.
-              Egy-egy pakli nemcsak a játék örömét
-              hordozza magában, hanem annak a
-              korszaknak az emlékeit is, amelyben
-              megszületett.
+              Nálam ez a hobbi fokozatosan alakult ki.
+              Gyerekkoromban sokat kártyáztunk otthon.
+              Kezdetben egyszerű, gyerekeknek való játékokat
+              játszottunk, de előkerült a römi, a kanaszta
+              és a snapszer is. Később az ulti és a tarokk
+              is a kedvenceim közé került. Engem azonban
+              nemcsak a játék érdekelt, hanem maga
+              a játékszer, a kártya is.
             </p>
 
             <p className="about-collector-text">
-              Az évek során egyre inkább
-              elmélyültem a játékkártyák világában.
-              A gyűjtés mellett a különböző
-              kártyatípusok, gyártók, történelmi
-              korszakok és művészeti stílusok
-              megismerése is fontossá vált
-              számomra.
+              Még gyerekkoromban hallottam egy kártyákról
+              szóló rádióműsort, amely nagyon megfogott.
+              Olyan kártyákról is beszéltek benne, amilyeneket
+              addig még soha nem láttam. Ez igazán
+              felkeltette a kíváncsiságomat.
             </p>
 
             <p className="about-collector-text">
-              Gyűjteményemben különböző országokból
-              és korszakokból származó francia,
-              magyar és tarokk kártyák kaptak helyet.
-              A történelmi darabok mellett a modern
-              kiadások is érdekelnek, hiszen ezek
-              ugyanúgy részét képezik a játékkártyák
-              folyamatosan változó világának.
+              Az első kártyapaklikat még középiskolásként,
+              majd egyetemistaként szereztem be, elsősorban
+              azért, hogy játsszak velük. Gyűjteményem
+              alapját az utazásaim során vásárolt első
+              paklik alkották. Nagy lendületet adott
+              a gyűjtésnek, amikor egy régiségkereskedő
+              barátomtól két 19. századi kártyapaklit
+              vásároltam. Akkor még azt sem tudtam pontosan,
+              hogy mi került a birtokomba.
             </p>
 
             <p className="about-collector-text">
-              Számomra minden egyes pakli különleges.
-              Egy új darab felfedezése nemcsak a
-              gyűjtemény bővülését jelenti, hanem
-              lehetőséget ad arra is, hogy újabb
-              történeteket és érdekességeket
-              ismerjek meg.
+              1991-ben, <em>A játékkártyák Magyarországon</em> című
+              kiállításon ismerkedtem meg Jánoska Antallal,
+              akitől megtudtam, milyen értékes darabokkal
+              gazdagodott a gyűjteményem. Vételi ajánlatot
+              is kaptam rájuk, de úgy döntöttem, inkább
+              megtartom őket, és komolyabban is elmélyülök
+              a játékkártyák csodálatos világában.
             </p>
 
             <p className="about-collector-text">
-              Ezzel a weboldallal szeretném
-              másokkal is megosztani a gyűjtés
-              örömét, bemutatni a gyűjteményem
-              darabjait, és kapcsolatot teremteni
-              a játékkártyák világa iránt
-              érdeklődőkkel.
+              Ettől kezdve érdeklődésem fokozatosan
+              a kártyajátékokról magukra a játékkártyákra
+              terelődött. Első ismereteimet Zsoldos Benő{" "}
+              <em>A játékkártya és története</em> című könyvéből
+              szereztem. Nagyon hasznos olvasmánynak
+              bizonyult, és megalapozta további
+              érdeklődésemet.
             </p>
 
             <p className="about-collector-text">
-              Bízom benne, hogy a gyűjtemény
-              böngészése során minden látogató
-              talál valami érdekeset, különlegeset
-              vagy éppen egy olyan darabot,
-              amely régi emlékeket idéz fel benne.
+              Az internet megjelenése és elterjedése
+              rengeteget segített ebben a hobbiban.
+              Szinte kimeríthetetlen információforrássá
+              vált, amely nemcsak a kártyák történetének
+              megismerésében, hanem a gyűjtemény
+              gyarapításában is nagy segítséget jelent.
+            </p>
+
+            <p className="about-collector-text">
+              Sajnálatos módon más gyűjtői területekhez
+              képest a játékkártyák világa még mindig
+              meglehetősen feltáratlan. Sok a hiányos
+              vagy téves információ, és különösen magyar
+              nyelven kevés szakirodalom és ismeretterjesztő
+              anyag áll rendelkezésre. A témával foglalkozó
+              kiadványok többsége angol vagy német nyelven
+              jelenik meg.
+            </p>
+
+            <p className="about-collector-text">
+              Honlapomnak kettős célja van. Egyrészt
+              szeretném bemutatni saját gyűjteményemet,
+              másrészt legalább ilyen fontosnak tartom,
+              hogy magyar nyelven is minél több ismeretet
+              tegyek elérhetővé a játékkártyák világáról.
+            </p>
+
+            <p className="about-collector-text">
+              Szeretném megismertetni az érdeklődőkkel
+              ezt a rendkívül változatos, sokrétű és
+              izgalmas területet. Nem titkolt szándékom
+              az is, hogy kedvet csináljak másoknak
+              a kártyagyűjtéshez. Eredeti tanári
+              hivatásomhoz is hűen szeretném a lehető
+              legtöbb ismeretet közkinccsé tenni.
+            </p>
+
+            <p className="about-collector-text">
+              Magyarországon viszonylag kevesen érdeklődnek
+              a játékkártyák iránt. Talán ennek is köszönhető,
+              hogy a 19. századi magyar kártyafestők
+              fennmaradt munkáinak jelentős része külföldre
+              került. Meggyőződésem, hogy ezek a darabok
+              a magyar kulturális örökség értékes részei.
+              Fontos lenne, hogy minél többjük itthon
+              maradjon, illetve lehetőség szerint a már
+              külföldre került példányok is hazakerüljenek.
+            </p>
+
+            <p className="about-collector-text">
+              Remélem, hogy a honlap böngészése során
+              te is találsz majd érdekes, hasznos vagy
+              éppen meglepő információkat, és talán kedvet
+              kapsz ahhoz is, hogy még jobban megismerd
+              a játékkártyák különleges világát.
             </p>
 
           </div>
 
-          {/* =====================================
-              Kapcsolatfelvétel
-              ===================================== */}
+          {/* Kapcsolatfelvétel */}
 
           <div className="about-collector-actions">
 

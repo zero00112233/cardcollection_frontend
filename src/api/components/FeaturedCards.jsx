@@ -1,19 +1,14 @@
 
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import MyAxios from "../MyAxios";
 
 import "./FeaturedCards.css";
-
+import MyAxios, { API_URL } from "../MyAxios";
 /* =========================================
    Backend elérhetősége
    ========================================= */
 
-const API_URL = (
-  import.meta.env.VITE_API_URL ||
-  MyAxios.defaults.baseURL ||
-  "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
+
 
 /* =========================================
    Kiemelt paklik

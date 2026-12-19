@@ -1,16 +1,12 @@
 
 import { useEffect, useState } from "react";
-import MyAxios from "../../api/MyAxios";
+import MyAxios, { API_URL } from "../../api/MyAxios";
 
 import "./AdminFeaturedCardsPage.css";
 
 const MAX_FEATURED = 3;
 
-const API_URL = (
-  import.meta.env.VITE_API_URL ||
-  MyAxios.defaults.baseURL ||
-  "http://localhost:8000"
-).replace(/\/+$/, "");
+
 
 /* =========================================
    Keresés előkészítése

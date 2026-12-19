@@ -1,13 +1,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import MyAxios from "../../api/MyAxios";
+import MyAxios, { API_URL } from "../../api/MyAxios";
 import Modal from "react-bootstrap/Modal";
 import "./AdminCardsPage.css";
 
 const PAGE_SIZE = 25;
 
-const API_URL = MyAxios.defaults.baseURL.replace(/\/+$/, "");
+
 
 /* =========================================
    Kereshető mezők

@@ -3,8 +3,93 @@ import { useEffect, useRef, useState } from "react";
 import MyAxios from "../../api/MyAxios";
 
 import "./AdminCardImages.css";
+import "./AdminCardImagesUpload.css";
 
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+function fileSignature(file) {
+  return JSON.stringify([file.name, file.size, file.lastModified, file.type]);
+}
+
+function validateSelectedFile(file) {
+  if (
+    !/\.(jpe?g|png|webp)$/i.test(file.name) ||
+    (file.type && !ALLOWED_TYPES.includes(file.type))
+  ) {
+    return "Csak JPG, PNG és WEBP képek tölthetők fel.";
+  }
+  if (file.size === 0) return "A fájl üres.";
+  if (file.size > MAX_FILE_SIZE) {
+    return "A fénykép mérete legfeljebb 8 MB lehet.";
+  }
+  return "";
+}
+
+function uploadErrorDetails(error) {
+  const status = error.response?.status;
+  switch (status) {
+    case 401:
+      return { message: "A munkameneted lejárt. Jelentkezz be újra.", stop: true };
+    case 403:
+      return { message: "Nincs jogosultságod a feltöltéshez.", stop: true };
+    case 404:
+      return { message: "A pakli vagy a feltöltési végpont nem található. Frissítsd az oldalt.", stop: true };
+    case 413:
+      return { message: "A fájl meghaladja a szerver feltöltési korlátját.", stop: false };
+    case 419:
+      return { message: "A munkamenet ellenőrzése sikertelen. Próbálkozz újra, vagy jelentkezz be ismét.", stop: true };
+    case 422:
+      return {
+        message: error.response.data?.errors?.image?.[0] ||
+          error.response.data?.message ||
+          "A kiválasztott fénykép nem megfelelő.",
+        stop: false,
+      };
+    default:
+      return {
+        message: "A feltöltés eredménye nem ellenőrizhető. Frissítsd az oldalt, és ellenőrizd a galériát, mielőtt újra feltöltenéd ezt a képet.",
+        uncertain: true,
+        stop: true,
+      };
+  }
+}
+
+function QueuedPhoto({ entry, busy, onRemove }) {
+  const [previewUrl, setPreviewUrl] = useState("");
+
+  useEffect(() => {
+    const url = URL.createObjectURL(entry.file);
+    setPreviewUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [entry.file]);
+
+  return (
+    <li className={`admin-upload-queue-item ${entry.message ? "has-error" : ""}`}>
+      <div className="admin-upload-thumbnail">
+        {previewUrl && <img src={previewUrl} alt="" loading="lazy" decoding="async" />}
+      </div>
+      <div className="admin-upload-file-info">
+        <p className="admin-upload-file-name">{entry.file.name}</p>
+        <p className="admin-upload-file-size">
+          {(entry.file.size / 1024 / 1024).toFixed(2)} MB
+        </p>
+        {entry.message && (
+          <p className="admin-upload-file-error">{entry.message}</p>
+        )}
+      </div>
+      <button
+        type="button"
+        className="admin-upload-remove"
+        onClick={() => onRemove(entry.id)}
+        disabled={busy}
+        aria-label={`Kiválasztásból eltávolítás: ${entry.file.name}`}
+      >
+        ×
+      </button>
+    </li>
+  );
+}
 
 const API_URL = (
   import.meta.env.VITE_API_URL ||
@@ -172,8 +257,10 @@ function AdminCardImages({
 }) {
   const inputRef = useRef(null);
 
-  const [file, setFile] = useState(null);
-  const [previewUrl, setPreviewUrl] = useState("");
+  const nextId = useRef(0);
+  const uploadController = useRef(null);
+  const [queue, setQueue] = useState([]);
+  const [progress, setProgress] = useState(null);
 
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
@@ -188,172 +275,189 @@ function AdminCardImages({
     settingCoverPath !== null;
   const photos = getPhotos(card);
 
-  /* =====================================
-     Előnézet létrehozása
-     ===================================== */
+  // A komponens elhagyása után ne induljon el újabb feltöltés.
+  // A szerveren a már beérkezett kérés ettől még befejeződhet.
+  useEffect(() => () => {
+    uploadController.current?.abort();
+  }, []);
 
-  useEffect(() => {
-    if (!file) {
-      setPreviewUrl("");
-      return;
-    }
-
-    const url = URL.createObjectURL(file);
-
-    setPreviewUrl(url);
-
-    return () => URL.revokeObjectURL(url);
-
-  }, [file]);
-
-  /* =====================================
-     Fájl kiválasztása
-     ===================================== */
+  const hasUncertainUpload = queue.some((entry) => entry.uncertain);
 
   function handleFileChange(event) {
-    const selected = event.target.files?.[0];
+    const selected = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    if (!selected.length || busy) return;
 
-    setError("");
     setSuccess("");
-    setFile(null);
+    setRemoveStatus(null);
 
-    if (!selected) return;
+    const validEntries = [];
+    const rejected = [];
+    const seen = new Set(queue.map((entry) => fileSignature(entry.file)));
 
-    const allowedTypes = [
-      "image/jpeg",
-      "image/png",
-      "image/webp",
-    ];
+    for (const file of selected) {
+      const problem = validateSelectedFile(file);
+      if (problem) {
+        rejected.push(`${file.name}: ${problem}`);
+        continue;
+      }
 
-    if (
-      !/\.(jpe?g|png|webp)$/i.test(selected.name) ||
-      (selected.type &&
-        !allowedTypes.includes(selected.type))
-    ) {
-      setError(
-        "Csak JPG, PNG és WEBP képek tölthetők fel."
-      );
+      const signature = fileSignature(file);
+      if (seen.has(signature)) continue;
+      seen.add(signature);
 
-      event.target.value = "";
-      return;
+      validEntries.push({
+        id: ++nextId.current,
+        file,
+        message: "",
+        uncertain: false,
+      });
     }
 
-    if (selected.size > MAX_FILE_SIZE) {
-      setError(
-        "A fénykép mérete legfeljebb 8 MB lehet."
-      );
+    setQueue((previous) => {
+      const existing = new Set(previous.map((entry) => fileSignature(entry.file)));
+      return [
+        ...previous,
+        ...validEntries.filter((entry) => !existing.has(fileSignature(entry.file))),
+      ];
+    });
 
-      event.target.value = "";
-      return;
-    }
-
-    setFile(selected);
+    setError(rejected.join("\n"));
   }
 
-  /* Kiválasztott fájl eltávolítása */
+  function removeSelection(id) {
+    if (busy) return;
+    setQueue((previous) => previous.filter((entry) => entry.id !== id));
+  }
 
   function clearSelection() {
-    setFile(null);
-
-    if (inputRef.current) {
-      inputRef.current.value = "";
-    }
+    if (busy) return;
+    setQueue([]);
+    setError("");
+    setSuccess("");
+    setProgress(null);
+    if (inputRef.current) inputRef.current.value = "";
   }
-
-  /* =====================================
-     Fénykép feltöltése
-     ===================================== */
 
   async function handleUpload(event) {
     event.preventDefault();
+    event.stopPropagation();
 
-   if (!file || busy) return;
+    if (busy || uploadController.current || !queue.length || hasUncertainUpload) return;
+    if (typeof onUploaded !== "function") {
+      setError("A galéria frissítéséhez hiányzik az onUploaded visszahívás.");
+      return;
+    }
+
+    const batch = [...queue];
+    const total = batch.length;
+    const endpoint = `/api/cards/${encodeURIComponent(card.card_id)}/images`;
+    const controller = new AbortController();
+    uploadController.current = controller;
 
     setUploading(true);
     setError("");
     setSuccess("");
+    setRemoveStatus(null);
+    setQueue((previous) => previous.map((entry) => ({ ...entry, message: "" })));
+    setProgress({ total, processed: 0, succeeded: 0, currentName: "" });
 
-    const formData = new FormData();
-
-    formData.append("image", file);
+    let processed = 0;
+    let succeeded = 0;
+    let rejected = 0;
+    let stopMessage = "";
 
     try {
-      await MyAxios.get("/sanctum/csrf-cookie", {
-        timeout: 15000,
-      });
-
-      const { data } = await MyAxios.post(
-        `/api/cards/${
-          encodeURIComponent(card.card_id)
-        }/images`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-          adminRequest: true,
-          timeout: 60000,
-        }
-      );
-
-      if (
-        !data?.image?.id ||
-        !data.image.image_path
-      ) {
-        throw new Error("Érvénytelen API-válasz.");
+      // Egy érvényes CSRF-süti elegendő a teljes adaghoz.
+      try {
+        await MyAxios.get("/sanctum/csrf-cookie", {
+          signal: controller.signal,
+          timeout: 15000,
+        });
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        const details = uploadErrorDetails(error);
+        setError(details.uncertain
+          ? "Nem sikerült előkészíteni a feltöltést. Egyetlen kép feltöltése sem indult el."
+          : details.message);
+        return;
       }
 
-      onUploaded(data);
+      for (const entry of batch) {
+        if (controller.signal.aborted) return;
 
-      clearSelection();
+        setProgress({ total, processed, succeeded, currentName: entry.file.name });
+        const formData = new FormData();
+        formData.append("image", entry.file);
 
-      setSuccess(
-        "A fénykép sikeresen feltöltve."
-      );
+        try {
+          // A meglévő API egyetlen képet fogad, ezért megvárjuk
+          // az egyes kérések végét. A WebP-konverzió a backend feladata.
+          const { data } = await MyAxios.post(endpoint, formData, {
+            headers: { "Content-Type": "multipart/form-data" },
+            adminRequest: true,
+            signal: controller.signal,
+            timeout: 60000,
+          });
 
-    } catch (error) {
+          if (controller.signal.aborted) return;
 
-      switch (error.response?.status) {
+          if (data?.image?.id == null || !data.image.image_path ||
+              !Object.hasOwn(data, "cover_image")) {
+            throw new Error("Érvénytelen API-válasz.");
+          }
 
-        case 401:
-          setError(
-            "A munkameneted lejárt. Jelentkezz be újra."
-          );
-          break;
+          onUploaded(data);
+          succeeded++;
 
-        case 403:
-          setError(
-            "Nincs jogosultságod a feltöltéshez."
-          );
-          break;
+          // Csak a sikeresen visszaigazolt képet vesszük ki a sorból.
+          setQueue((previous) => previous.filter((item) => item.id !== entry.id));
+        } catch (error) {
+          if (controller.signal.aborted) return;
 
-        case 413:
-          setError(
-            "A fájl meghaladja a szerver feltöltési korlátját."
-          );
-          break;
+          const details = uploadErrorDetails(error);
+          rejected++;
 
-        case 419:
-          setError(
-            "A munkamenet ellenőrzése sikertelen."
-          );
-          break;
+          setQueue((previous) => previous.map((item) =>
+            item.id === entry.id
+              ? { ...item, message: details.message, uncertain: Boolean(details.uncertain) }
+              : item
+          ));
 
-        case 422:
-          setError(
-            error.response.data?.errors?.image?.[0] ||
-            "A kiválasztott fénykép nem megfelelő."
-          );
-          break;
+          if (details.stop) {
+            stopMessage = details.message;
+            break;
+          }
+        } finally {
+          processed++;
+          if (!controller.signal.aborted) {
+            setProgress({ total, processed, succeeded, currentName: "" });
+          }
+        }
+      }
 
-        default:
-          setError(
-            "A feltöltés eredménye nem ellenőrizhető. Újabb próbálkozás előtt ellenőrizd a fényképeket."
-          );
+      if (controller.signal.aborted) return;
+
+      if (succeeded > 0) {
+        setSuccess(`${succeeded} fénykép sikeresen feltöltve.`);
+      }
+
+      if (stopMessage) {
+        const remaining = total - processed;
+        setError(
+          `A feltöltés megállt. ${stopMessage}` +
+          (remaining > 0 ? ` A hátralévő ${remaining} kép még nem került elküldésre.` : "")
+        );
+      } else if (rejected > 0) {
+        setError(`${rejected} kép feltöltése sikertelen. A jelzett képek a listában maradtak.`);
       }
 
     } finally {
-      setUploading(false);
+      if (uploadController.current === controller) uploadController.current = null;
+      if (!controller.signal.aborted) {
+        setUploading(false);
+        setProgress(null);
+      }
     }
   }
 
@@ -554,50 +658,79 @@ async function handleRemove(photo) {
         onSubmit={handleUpload}
       >
 
-        <h3>Új fénykép hozzáadása</h3>
+        <h3>Új fényképek hozzáadása</h3>
 
-        <p>JPG, PNG, WEBP – maximum 8 MB.</p>
+        <p>JPG, PNG, WEBP – maximum 8 MB képenként.</p>
 
         <label htmlFor="admin-photo-input">
-          Fénykép kiválasztása
+          Fényképek kiválasztása
         </label>
 
         <input
           ref={inputRef}
           id="admin-photo-input"
           type="file"
+          multiple
           accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
           onChange={handleFileChange}
           disabled={busy}
         />
 
-        {file && previewUrl && (
+        {queue.length > 0 && (
+          <div className="admin-upload-queue">
+            <div className="admin-upload-queue-header">
+              <strong>{queue.length} feltöltésre váró fénykép</strong>
+              <button
+                type="button"
+                className="admin-form-cancel"
+                onClick={clearSelection}
+                disabled={busy}
+              >
+                Kijelölés törlése
+              </button>
+            </div>
 
-          <div className="admin-photo-preview">
-
-            <img
-              src={previewUrl}
-              alt="A kiválasztott fénykép előnézete"
-            />
-
-            <p>{file.name}</p>
-
-            <button
-              type="button"
-              className="admin-form-cancel"
-              onClick={clearSelection}
-              disabled={busy}
-            >
-              Kiválasztás törlése
-            </button>
-
+            <ul className="admin-upload-queue-list">
+              {queue.map((entry) => (
+                <QueuedPhoto
+                  key={entry.id}
+                  entry={entry}
+                  busy={busy}
+                  onRemove={removeSelection}
+                />
+              ))}
+            </ul>
           </div>
+        )}
 
+        {uploading && progress && (
+          <div className="admin-upload-progress">
+            <p role="status" aria-live="polite">
+              {progress.processed} / {progress.total} feldolgozva
+              · {progress.succeeded} sikeres
+            </p>
+            <progress
+              max={progress.total}
+              value={progress.processed}
+              aria-label="Fényképek feltöltési folyamata"
+            />
+            {progress.currentName && (
+              <p>Feltöltés: {progress.currentName}</p>
+            )}
+          </div>
         )}
 
         {error && (
-          <div className="admin-form-error" role="alert">
+          <div className="admin-form-error admin-upload-message" role="alert">
             {error}
+          </div>
+        )}
+
+        {hasUncertainUpload && (
+          <div className="alert alert-warning" role="alert">
+            Egy kép feltöltése nem ellenőrizhető. Ellenőrizd a galériát
+            oldalfrissítés után, vagy vedd ki az érintett képet a listából,
+            mielőtt folytatnád a többi kép feltöltését.
           </div>
         )}
 
@@ -610,9 +743,8 @@ async function handleRemove(photo) {
         <button
           type="submit"
           className="btn btn-collection admin-photo-upload-button"
-          disabled={!file || busy}
+          disabled={!queue.length || busy || hasUncertainUpload}
         >
-
           {uploading && (
             <span
               className="spinner-border spinner-border-sm"
@@ -622,8 +754,9 @@ async function handleRemove(photo) {
 
           {uploading
             ? "Feltöltés folyamatban..."
-            : "Fénykép feltöltése"}
-
+            : queue.length
+              ? `${queue.length} kép feltöltése`
+              : "Fényképek feltöltése"}
         </button>
 
       </form>

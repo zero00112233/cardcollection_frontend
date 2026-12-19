@@ -193,10 +193,11 @@ function FilterSidebar({
         {/* Új: évszámtartomány szerinti szűrés */}
 
         <YearRangeFilter
-          filters={filters}
-          setFilters={setFilters}
-          idPrefix={idPrefix}
-        />
+  filters={filters}
+  setFilters={setFilters}
+  idPrefix={idPrefix}
+  mobile={mobile}
+/>
 
         {/* Összes szűrő törlése */}
 

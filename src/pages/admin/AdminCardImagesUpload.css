@@ -1,0 +1,149 @@
+/* Több fénykép feltöltési listája – kizárólag az admin galérián belül. */
+
+.admin-card-images .admin-upload-queue {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-card-images .admin-upload-queue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--admin-brown, #5C4936);
+    font-size: 13px;
+}
+
+.admin-card-images .admin-upload-queue-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-card-images .admin-upload-queue-item {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr) 32px;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px;
+    background: var(--admin-paper, #FAF7F1);
+    border: 1px solid var(--admin-gold, #D4AF69);
+    border-radius: 4px;
+}
+
+.admin-card-images .admin-upload-thumbnail {
+    width: 58px;
+    height: 66px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--admin-parchment, #F1EADC);
+    border-radius: 2px;
+}
+
+.admin-card-images .admin-upload-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.admin-card-images .admin-upload-file-info {
+    min-width: 0;
+}
+
+.admin-card-images .admin-upload-file-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-card-images .admin-upload-file-size {
+    opacity: 0.8;
+    margin-top: 4px;
+}
+
+.admin-card-images .admin-upload-remove {
+    display: grid;
+    place-items: center;
+    align-self: start;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    color: var(--admin-brown, #5C4936);
+    background-color: transparent;
+    border: 1px solid var(--admin-gold, #D4AF69);
+    border-radius: 4px;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.admin-card-images .admin-upload-remove:not(:disabled):hover {
+    background: #963C35;
+    border-color: #963C35;
+    color: white;
+}
+
+.admin-card-images .admin-upload-remove:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.admin-card-images .admin-upload-remove:focus-visible {
+    outline: 2px solid var(--admin-olive, #596548);
+    outline-offset: 3px;
+}
+
+.admin-card-images .admin-upload-queue-item.has-error {
+    border-color: #963C35;
+}
+
+.admin-card-images .admin-upload-file-error {
+    margin-top: 6px;
+    color: #963C35;
+    overflow-wrap: anywhere;
+}
+
+.admin-card-images .admin-upload-progress {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+    overflow-wrap: anywhere;
+    color: var(--admin-brown, #5C4936);
+}
+
+.admin-card-images .admin-upload-progress progress {
+    width: 100%;
+    height: 14px;
+    accent-color: var(--admin-olive, #596548);
+}
+
+.admin-card-images .admin-upload-message {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+    .admin-card-images .admin-upload-queue-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-card-images .admin-upload-queue-item {
+        grid-template-columns: 52px minmax(0, 1fr) 44px;
+    }
+    .admin-card-images .admin-upload-thumbnail {
+        width: 52px;
+        height: 60px;
+    }
+    .admin-card-images .admin-upload-remove {
+        width: 44px;
+        height: 44px;
+    }
+}
